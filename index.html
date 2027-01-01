@@ -1,0 +1,3037 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Barber J R · Agenda de Cortes — Santana, Boyacá</title>
+  <meta name="description" content="Sistema de agendamiento móvil para Barber J R (@barber_jr091) en Santana, Boyacá. Protección anti-citas falsas, clientes frecuentes VIP y agenda por línea de tiempo." />
+  <meta name="theme-color" content="#0e1014" />
+  <meta property="og:title" content="Barber J R · Agenda de Cortes — Santana, Boyacá" />
+  <meta property="og:description" content="Bosquejo interactivo del sistema de citas para Barber J R (@barber_jr091): reserva en 3 pasos, pase digital, agenda móvil, clientes frecuentes VIP y protección anti-citas falsas." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_CO" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23121316'/%3E%3Crect x='4' y='4' width='56' height='56' rx='11' fill='none' stroke='%23d4af64' stroke-width='3'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Georgia,serif' font-size='26' font-weight='700' fill='%23f6f2e8'%3EJR%3C/text%3E%3C/svg%3E" />
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root {
+      --background: #0e1014;
+      --content: #15181f;
+      --card: #1a1e26;
+      --sidebar: #12151b;
+      --card-border: #2a303c;
+      --border: #2f3644;
+      --foreground: #f3f1ec;
+      --muted-foreground: #9ca5b4;
+      --placeholder: #6e7787;
+      --primary: #d4af64;
+      --primary-foreground: #14110b;
+      --secondary: #252b36;
+      --secondary-foreground: #f3f1ec;
+      --accent: #d4af64;
+      --link: #e3c17a;
+      --success: #34d399;
+      --warning: #fbbf24;
+      --error: #f87171;
+    }
+
+    html[data-theme="light"] {
+      --background: #f5f2eb;
+      --content: #faf8f4;
+      --card: #ffffff;
+      --sidebar: #efebe2;
+      --card-border: #e2ddd2;
+      --border: #d5cfc2;
+      --foreground: #191816;
+      --muted-foreground: #625f58;
+      --placeholder: #8e8a80;
+      --primary: #191816;
+      --primary-foreground: #faf8f4;
+      --secondary: #ede9df;
+      --secondary-foreground: #191816;
+      --accent: #9a742b;
+      --link: #805f1e;
+      --success: #15803d;
+      --warning: #b45309;
+      --error: #b91c1c;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    .font-display {
+      font-family: Georgia, 'Times New Roman', serif;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tint-primary {
+      background-color: color-mix(in srgb, var(--primary) 13%, transparent);
+      border-color: color-mix(in srgb, var(--primary) 38%, transparent);
+    }
+
+    .tint-success {
+      background-color: color-mix(in srgb, var(--success) 13%, transparent);
+      color: var(--success);
+      border-color: color-mix(in srgb, var(--success) 32%, transparent);
+    }
+
+    .tint-warning {
+      background-color: color-mix(in srgb, var(--warning) 13%, transparent);
+      color: var(--warning);
+      border-color: color-mix(in srgb, var(--warning) 32%, transparent);
+    }
+
+    .tint-error {
+      background-color: color-mix(in srgb, var(--error) 13%, transparent);
+      color: var(--error);
+      border-color: color-mix(in srgb, var(--error) 32%, transparent);
+    }
+
+    .tint-neutral {
+      background-color: color-mix(in srgb, var(--muted-foreground) 12%, transparent);
+      color: var(--muted-foreground);
+      border-color: var(--border);
+    }
+
+    .divider-line {
+      border-color: color-mix(in srgb, var(--border) 75%, transparent);
+    }
+
+    .sticky-bar-surface {
+      background-color: color-mix(in srgb, var(--card) 94%, transparent);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .phone-frame-active {
+      max-width: 390px !important;
+      margin-left: auto;
+      margin-right: auto;
+      border-radius: 30px;
+      border: 1.5px solid var(--border);
+      background-color: var(--content);
+      padding: 16px;
+      box-shadow: 0 18px 46px -18px rgba(0, 0, 0, 0.42);
+    }
+
+    .focus-ring:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .transition-ui {
+      transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 120ms ease, opacity 150ms ease;
+    }
+
+    .btn-press:active {
+      transform: scale(0.98);
+    }
+
+    .stage-in {
+      animation: stageIn 180ms ease-out;
+    }
+
+    @keyframes stageIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .toast-in {
+      animation: toastIn 170ms ease-out;
+    }
+
+    @keyframes toastIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Notched digital ticket perforation flush with card edges */
+    .ticket-perf {
+      position: relative;
+      margin: 0;
+      border-top: 1.5px dashed var(--border);
+    }
+
+    .ticket-perf::before,
+    .ticket-perf::after {
+      content: '';
+      position: absolute;
+      top: -11px;
+      width: 22px;
+      height: 22px;
+      border-radius: 9999px;
+      background-color: var(--background);
+      border: 1px solid var(--card-border);
+    }
+
+    .ticket-perf::before {
+      left: -12px;
+    }
+
+    .ticket-perf::after {
+      right: -12px;
+    }
+
+    /* Timeline vertical rail centered through status dots */
+    .timeline-rail {
+      position: relative;
+    }
+
+    .timeline-rail::before {
+      content: '';
+      position: absolute;
+      top: 18px;
+      bottom: 18px;
+      left: 82px;
+      width: 1.5px;
+      background-color: var(--border);
+    }
+
+    @media (min-width: 640px) {
+      .timeline-rail::before {
+        left: 96px;
+      }
+    }
+
+    .scrollbar-none::-webkit-scrollbar {
+      display: none;
+    }
+
+    .scrollbar-none {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .sheet-backdrop {
+      background-color: rgba(0, 0, 0, 0.56);
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
+    }
+
+    .switch-track {
+      width: 38px;
+      height: 22px;
+      border-radius: 9999px;
+      background-color: var(--border);
+      position: relative;
+      transition: background-color 150ms ease;
+      flex-shrink: 0;
+    }
+
+    .switch-track[data-on="true"] {
+      background-color: var(--primary);
+    }
+
+    .switch-thumb {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 16px;
+      height: 16px;
+      border-radius: 9999px;
+      background-color: var(--card);
+      transition: transform 150ms ease, background-color 150ms ease;
+    }
+
+    .switch-track[data-on="true"] .switch-thumb {
+      transform: translateX(16px);
+      background-color: var(--primary-foreground);
+    }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #111111 !important;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      #app-shell {
+        max-width: 100% !important;
+        padding: 0 !important;
+        border: none !important;
+        box-shadow: none !important;
+        background: transparent !important;
+      }
+
+      #view-marca {
+        display: block !important;
+      }
+
+      #marca-studio-controls {
+        display: none !important;
+      }
+
+      #qr-poster-print {
+        max-width: 15.5cm !important;
+        margin: 0 auto !important;
+        border: 2px solid #141414 !important;
+        box-shadow: none !important;
+        page-break-inside: avoid;
+      }
+
+      @page {
+        margin: 12mm;
+      }
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased text-sm leading-relaxed min-h-screen">
+  <!-- Minimal Floating Prototype Bar -->
+  <div class="no-print sticky top-0 z-30 border-b divider-line sticky-bar-surface">
+    <div class="max-w-4xl mx-auto px-3 sm:px-5 h-14 flex items-center justify-between gap-2">
+      <nav aria-label="Cambiar vista" class="inline-flex items-center p-1 rounded-xl border border-[var(--border)] bg-[var(--content)] gap-0.5 overflow-x-auto scrollbar-none">
+        <button id="top-tab-cliente" type="button" data-view="cliente" role="tab" aria-selected="true" class="top-tab-btn focus-ring btn-press transition-ui px-3 sm:px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap">
+          Cliente
+        </button>
+        <button id="top-tab-barbero" type="button" data-view="barbero" role="tab" aria-selected="false" class="top-tab-btn focus-ring btn-press transition-ui inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap">
+          Agenda J R
+          <span id="top-pending-badge" class="hidden inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full text-xs font-bold tint-warning tabular-nums"></span>
+        </button>
+        <button id="top-tab-marca" type="button" data-view="marca" role="tab" aria-selected="false" class="top-tab-btn focus-ring btn-press transition-ui px-3 sm:px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap">
+          Marca y QR
+        </button>
+      </nav>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="btn-toggle-theme" type="button" aria-label="Cambiar tema claro u oscuro" class="focus-ring btn-press transition-ui inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:bg-[var(--secondary)] text-xs font-medium text-[var(--foreground)] whitespace-nowrap">
+          <span id="icon-theme-toggle" aria-hidden="true" class="inline-flex items-center"></span>
+          <span id="label-theme-toggle" class="hidden sm:inline">Claro</span>
+        </button>
+        <button id="btn-toggle-phone" type="button" class="hidden md:inline-flex focus-ring btn-press transition-ui items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:bg-[var(--secondary)] text-xs font-medium text-[var(--foreground)] whitespace-nowrap">
+          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="6" y="2" width="12" height="20" rx="3"></rect>
+            <path d="M11 18h2"></path>
+          </svg>
+          <span id="label-toggle-phone">Marco celular</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Workspace Shell -->
+  <div class="px-3 sm:px-5 py-5 sm:py-7">
+    <div id="app-shell" class="mx-auto transition-ui max-w-[560px]">
+      <!-- Editorial Brand Masthead -->
+      <header id="brand-masthead" class="no-print mb-5 rounded-2xl bg-[var(--card)] border border-[var(--card-border)] overflow-hidden">
+        <div class="h-[3px] w-full" style="background-color: var(--primary);"></div>
+        <div class="px-4 sm:px-5 py-3.5 sm:py-4 flex items-center justify-between gap-2.5">
+          <div class="flex items-center gap-3 min-w-0">
+            <div id="masthead-logo" class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl overflow-hidden border border-[var(--border)] shrink-0" aria-hidden="true"></div>
+            <div class="min-w-0">
+              <h1 class="font-display text-xl sm:text-2xl font-bold tracking-tight text-[var(--foreground)] leading-tight">Barber J R</h1>
+              <p class="text-xs text-[var(--muted-foreground)] leading-snug">Santana, Boyacá · @barber_jr091</p>
+              <p id="masthead-live-status" class="text-xs font-medium text-[var(--foreground)] tabular-nums leading-snug mt-0.5"></p>
+            </div>
+          </div>
+
+          <button id="btn-open-lookup" type="button" class="focus-ring btn-press transition-ui shrink-0 px-2.5 sm:px-3 py-1.5 rounded-lg border border-[var(--border)] hover:bg-[var(--secondary)] text-xs font-medium text-[var(--foreground)] whitespace-nowrap">
+            Mis citas
+          </button>
+        </div>
+      </header>
+
+      <main>
+        <!-- ================================================ -->
+        <!-- VISTA 1: CLIENTE (GUIDED 3-STEP MOBILE FLOW)     -->
+        <!-- ================================================ -->
+        <section id="view-cliente" aria-label="Agendar cita" class="space-y-4 pb-24">
+          <div id="client-stepper" class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto scrollbar-none pb-0.5" role="list" aria-label="Progreso de reserva"></div>
+
+          <div id="client-stage" class="stage-in rounded-2xl bg-[var(--card)] border border-[var(--card-border)] p-4 sm:p-5">
+            <!-- Step 1: Service Menu -->
+            <div id="step-panel-1" class="space-y-4">
+              <div>
+                <h2 class="font-display text-xl font-bold text-[var(--foreground)] leading-snug">¿Qué corte te haces hoy?</h2>
+                <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Elige un servicio para ver las horas libres de J R.</p>
+              </div>
+
+              <div id="service-cat-filters" class="flex items-center gap-1.5 overflow-x-auto scrollbar-none pb-0.5" role="group" aria-label="Filtrar servicios"></div>
+
+              <div id="client-services-menu" class="divide-y divider-line -mx-1"></div>
+            </div>
+
+            <!-- Step 2: Day & Time -->
+            <div id="step-panel-2" class="hidden space-y-4">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h2 class="font-display text-xl font-bold text-[var(--foreground)] leading-snug">¿Qué día y hora te sirve?</h2>
+                  <p id="step2-schedule-hint" class="text-xs text-[var(--muted-foreground)] mt-0.5"></p>
+                </div>
+                <button type="button" data-go-step="1" class="focus-ring text-xs font-medium text-[var(--link)] underline shrink-0 py-1">Cambiar</button>
+              </div>
+
+              <!-- Subtle VIP shortcut in Step 2 (unlocks 10 days ahead) -->
+              <div id="step2-vip-strip" class="rounded-xl border divider-line bg-[var(--content)] px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-xs"></div>
+
+              <div id="step2-vip-inline" class="hidden flex gap-2">
+                <input id="input-step2-vip" type="text" placeholder="Ej: VIP-01" maxlength="10" class="focus-ring flex-1 min-w-0 px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] text-xs uppercase tabular-nums" />
+                <button id="btn-step2-vip-apply" type="button" class="focus-ring btn-press px-3.5 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold shrink-0">Validar ID</button>
+              </div>
+
+              <div id="client-days-strip" class="flex gap-2 overflow-x-auto scrollbar-none pb-1" role="radiogroup" aria-label="Días disponibles"></div>
+
+              <div id="client-slots-container" class="space-y-4 pt-2 border-t divider-line"></div>
+            </div>
+
+            <!-- Step 3: Details, VIP Recognition & Anti-Abuse -->
+            <div id="step-panel-3" class="hidden space-y-4">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h2 class="font-display text-xl font-bold text-[var(--foreground)] leading-snug">Último paso: tus datos</h2>
+                  <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Solo nombre y celular para apartar tu silla.</p>
+                </div>
+                <button type="button" data-go-step="2" class="focus-ring text-xs font-medium text-[var(--link)] underline shrink-0 py-1">Cambiar</button>
+              </div>
+
+              <div id="step3-summary-line" class="rounded-xl bg-[var(--content)] border border-[var(--border)] px-3.5 py-3 flex items-center justify-between gap-3 text-xs"></div>
+
+              <!-- VIP ID Lookup Strip -->
+              <div id="step3-vip-lookup" class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3 space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <label for="input-vip-id" class="text-xs font-semibold text-[var(--foreground)]">¿Eres cliente frecuente? Pon tu ID</label>
+                  <span class="text-xs text-[var(--muted-foreground)]">Prueba: <strong class="text-[var(--foreground)] font-medium">VIP-01</strong></span>
+                </div>
+                <div class="flex gap-2">
+                  <input id="input-vip-id" type="text" maxlength="10" placeholder="Ej: VIP-01" class="focus-ring flex-1 min-w-0 px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] text-xs uppercase tabular-nums" />
+                  <button id="btn-apply-vip" type="button" class="focus-ring btn-press px-3.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)] text-xs font-semibold text-[var(--foreground)] shrink-0">Aplicar</button>
+                </div>
+              </div>
+
+              <!-- Active VIP Recognition Banner -->
+              <div id="step3-vip-banner" class="hidden rounded-xl border tint-primary px-3.5 py-2.5 flex items-start justify-between gap-2.5">
+                <div class="space-y-0.5 min-w-0">
+                  <p id="step3-vip-banner-title" class="text-xs font-semibold text-[var(--foreground)]"></p>
+                  <p id="step3-vip-banner-sub" class="text-xs text-[var(--muted-foreground)] tabular-nums"></p>
+                </div>
+                <button id="btn-clear-vip" type="button" class="focus-ring text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] underline shrink-0">No soy yo</button>
+              </div>
+
+              <form id="client-booking-form" class="space-y-3.5" novalidate>
+                <div class="space-y-1.5">
+                  <label for="input-client-name" class="block text-xs font-semibold text-[var(--foreground)]">Tu nombre *</label>
+                  <input id="input-client-name" type="text" required autocomplete="name" placeholder="Ej: Camilo Pérez" class="focus-ring w-full px-3.5 py-3 rounded-xl border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] text-sm" />
+                </div>
+
+                <div class="space-y-1.5">
+                  <label for="input-client-phone" class="block text-xs font-semibold text-[var(--foreground)]">Tu celular (10 dígitos) *</label>
+                  <input id="input-client-phone" type="tel" required inputmode="numeric" maxlength="10" autocomplete="tel" placeholder="Ej: 3112345678" class="focus-ring w-full px-3.5 py-3 rounded-xl border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] text-sm tabular-nums" />
+                </div>
+
+                <div class="space-y-2 pt-0.5">
+                  <p class="text-xs font-semibold text-[var(--foreground)]">Estilo o detalle <span class="font-normal text-[var(--muted-foreground)]">(opcional)</span></p>
+                  <div id="style-chips-wrap" class="flex flex-wrap gap-2"></div>
+                </div>
+
+                <div class="space-y-1.5">
+                  <label for="input-client-note" class="block text-xs font-semibold text-[var(--foreground)]">Nota adicional <span class="font-normal text-[var(--muted-foreground)]">(opcional)</span></label>
+                  <input id="input-client-note" type="text" placeholder="Ej: Poco arriba, sin rebajar patillas" class="focus-ring w-full px-3.5 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] text-sm" />
+                </div>
+
+                <p id="booking-form-error" class="hidden rounded-xl border tint-error px-3 py-2.5 text-xs font-semibold leading-snug" role="alert"></p>
+
+                <p id="step3-policy-hint" class="text-xs text-[var(--muted-foreground)] flex items-start gap-2 pt-1">
+                  <svg class="w-4 h-4 shrink-0 text-[var(--success)] mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m5 12 4 4L19 7"></path>
+                  </svg>
+                  <span id="step3-policy-text">Pagas en la barbería al terminar. Sin esperar respuesta en WhatsApp.</span>
+                </p>
+              </form>
+            </div>
+          </div>
+
+          <!-- Step 4: Perforated Digital Turn Pass -->
+          <div id="client-ticket-view" class="hidden stage-in space-y-4">
+            <article class="rounded-2xl bg-[var(--card)] border border-[var(--card-border)] overflow-hidden">
+              <div class="px-5 sm:px-6 pt-6 pb-5 text-center space-y-3">
+                <div id="ticket-logo" class="w-14 h-14 mx-auto rounded-2xl overflow-hidden border border-[var(--border)]" aria-hidden="true"></div>
+                <div class="space-y-1">
+                  <p id="ticket-eyebrow" class="text-xs font-semibold uppercase tracking-widest text-[var(--success)]">Turno registrado</p>
+                  <h2 id="ticket-code" class="font-display text-4xl font-bold tracking-wide text-[var(--foreground)] tabular-nums">JR-100</h2>
+                </div>
+                <span id="ticket-status-pill" class="inline-flex items-center px-3 py-1 rounded-full border text-xs font-medium tint-warning">Pendiente de confirmar por J R</span>
+                <p id="ticket-vip-note" class="hidden text-xs text-[var(--muted-foreground)] tabular-nums"></p>
+              </div>
+
+              <div class="ticket-perf"></div>
+
+              <div class="px-5 sm:px-6 py-5 space-y-3 text-sm">
+                <div class="flex items-start justify-between gap-4">
+                  <span class="text-xs text-[var(--muted-foreground)]">Servicio</span>
+                  <span id="ticket-service" class="text-right font-semibold text-[var(--foreground)]"></span>
+                </div>
+                <div class="flex items-start justify-between gap-4">
+                  <span class="text-xs text-[var(--muted-foreground)]">Día y hora</span>
+                  <span id="ticket-datetime" class="text-right font-semibold text-[var(--foreground)] tabular-nums"></span>
+                </div>
+                <div class="flex items-start justify-between gap-4">
+                  <span class="text-xs text-[var(--muted-foreground)]">Cliente</span>
+                  <span id="ticket-client" class="text-right font-medium text-[var(--foreground)]"></span>
+                </div>
+                <div id="ticket-note-row" class="hidden flex items-start justify-between gap-4">
+                  <span class="text-xs text-[var(--muted-foreground)]">Detalle</span>
+                  <span id="ticket-note" class="text-right text-xs text-[var(--foreground)] max-w-[65%]"></span>
+                </div>
+                <div class="flex items-center justify-between gap-4 pt-3 border-t divider-line">
+                  <span class="text-xs font-semibold text-[var(--foreground)]">Total en el local</span>
+                  <span id="ticket-price" class="font-display text-xl font-bold text-[var(--foreground)] tabular-nums"></span>
+                </div>
+                <p class="text-center text-xs text-[var(--muted-foreground)] pt-2">
+                  @barber_jr091 · Santana, Boyacá · Tolerancia de 10 min
+                </p>
+              </div>
+            </article>
+
+            <div class="space-y-2.5">
+              <button id="btn-ticket-go-barber" type="button" class="focus-ring btn-press transition-ui w-full py-3 px-4 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-semibold">
+                Ver cómo le llega a J R →
+              </button>
+              <div class="grid grid-cols-2 gap-2.5">
+                <button id="btn-ticket-new" type="button" class="focus-ring btn-press transition-ui py-2.5 px-3 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)] text-xs font-semibold text-[var(--foreground)]">
+                  Agendar otro turno
+                </button>
+                <button id="btn-ticket-cancel" type="button" class="focus-ring btn-press transition-ui py-2.5 px-3 rounded-xl border tint-error text-xs font-semibold">
+                  Cancelar turno
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sticky Bottom Action Bar -->
+          <div id="client-sticky-cta" class="sticky bottom-3 z-20 mt-4 rounded-2xl border border-[var(--card-border)] sticky-bar-surface p-3 shadow-lg flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <p id="sticky-cta-top" class="text-xs font-semibold text-[var(--foreground)] truncate"></p>
+              <p id="sticky-cta-bottom" class="text-xs text-[var(--muted-foreground)] tabular-nums truncate"></p>
+            </div>
+            <button id="btn-sticky-next" type="button" class="focus-ring btn-press transition-ui shrink-0 px-4 sm:px-5 py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-semibold whitespace-nowrap">
+              Elegir hora →
+            </button>
+          </div>
+        </section>
+
+        <!-- ================================================ -->
+        <!-- VISTA 2: AGENDA J R                              -->
+        <!-- ================================================ -->
+        <section id="view-barbero" aria-label="Agenda de J R" class="hidden space-y-4 pb-8">
+          <div class="rounded-2xl bg-[var(--card)] border border-[var(--card-border)] p-4 sm:p-5 space-y-3.5">
+            <div>
+              <h2 class="font-display text-xl font-bold text-[var(--foreground)]">Agenda de J R</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">Vista previa sin clave · Al publicar solo entra J R con su cuenta.</p>
+            </div>
+
+            <div class="inline-flex w-full p-1 rounded-xl border border-[var(--border)] bg-[var(--content)]" role="group" aria-label="Modo de horario">
+              <button id="btn-mode-clases" type="button" class="focus-ring btn-press transition-ui flex-1 py-2 px-3 rounded-lg text-xs font-semibold whitespace-nowrap">
+                Colegio (Tardes)
+              </button>
+              <button id="btn-mode-vacaciones" type="button" class="focus-ring btn-press transition-ui flex-1 py-2 px-3 rounded-lg text-xs font-semibold whitespace-nowrap">
+                Vacaciones (Todo el día)
+              </button>
+            </div>
+          </div>
+
+          <div id="barber-spotlight-card" class="rounded-2xl bg-[var(--card)] border border-[var(--card-border)] p-4 sm:p-5"></div>
+
+          <div class="rounded-2xl bg-[var(--card)] border border-[var(--card-border)] px-4 sm:px-5 py-3.5 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-xs">
+              <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+                <span class="font-semibold text-[var(--foreground)]">Caja de hoy</span>
+                <span id="cash-progress-text" class="text-[var(--muted-foreground)] tabular-nums"></span>
+                <span id="cash-pending-text" class="text-[var(--warning)] font-medium tabular-nums"></span>
+              </div>
+              <span id="cash-money-text" class="font-semibold text-[var(--foreground)] tabular-nums"></span>
+            </div>
+            <div class="h-1.5 w-full rounded-full overflow-hidden" style="background-color: color-mix(in srgb, var(--border) 65%, transparent);">
+              <div id="cash-progress-bar" class="h-full rounded-full transition-ui" style="width:0%; background-color: var(--success);"></div>
+            </div>
+          </div>
+
+          <!-- 4 Compact Internal Tabs (all fit cleanly on 375px) -->
+          <div class="flex items-center gap-1.5 overflow-x-auto scrollbar-none pb-0.5" role="tablist" aria-label="Secciones de la agenda">
+            <button id="btab-agenda" type="button" data-btab="agenda" class="barber-tab-btn focus-ring btn-press transition-ui px-3 py-2 rounded-xl text-xs font-semibold border whitespace-nowrap">Agenda</button>
+            <button id="btab-clientes" type="button" data-btab="clientes" class="barber-tab-btn focus-ring btn-press transition-ui px-3 py-2 rounded-xl text-xs font-semibold border whitespace-nowrap">Clientes</button>
+            <button id="btab-config" type="button" data-btab="config" class="barber-tab-btn focus-ring btn-press transition-ui px-3 py-2 rounded-xl text-xs font-semibold border whitespace-nowrap">Servicios</button>
+            <button id="btab-notas" type="button" data-btab="notas" class="barber-tab-btn focus-ring btn-press transition-ui px-3 py-2 rounded-xl text-xs font-semibold border whitespace-nowrap">Notas</button>
+          </div>
+
+          <!-- Sub-view 1: Agenda (Timeline) -->
+          <div id="bpanel-agenda" class="stage-in rounded-2xl bg-[var(--card)] border border-[var(--card-border)] p-4 sm:p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2.5">
+              <div class="flex items-center gap-2">
+                <button id="btn-agenda-walkin" type="button" class="focus-ring btn-press transition-ui px-3 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold">+ En silla</button>
+                <button id="btn-agenda-block" type="button" class="focus-ring btn-press transition-ui px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--content)] hover:bg-[var(--secondary)] text-xs font-semibold text-[var(--foreground)]">Bloquear</button>
+              </div>
+
+              <button id="btn-toggle-free-slots" type="button" class="focus-ring btn-press inline-flex items-center gap-2 text-xs font-medium text-[var(--foreground)]">
+                <span>Ver libres</span>
+                <span id="switch-free-slots" class="switch-track" data-on="true"><span class="switch-thumb"></span></span>
+              </button>
+            </div>
+
+            <div id="agenda-days-strip" class="flex gap-1.5 overflow-x-auto scrollbar-none pb-1"></div>
+
+            <div id="agenda-timeline" class="timeline-rail space-y-2.5 pt-1"></div>
+          </div>
+
+          <!-- Sub-view 2: Clientes (Anti-Maldad & VIP Directory) -->
+          <div id="bpanel-clientes" class="hidden stage-in space-y-4">
+            <!-- Anti-abuse Rules Card -->
+            <div class="rounded-2xl bg-[var(--card)] border border-[var(--card-border)] p-4 sm:p-5 space-y-3">
+              <div>
+                <h3 class="text-base font-semibold text-[var(--foreground)]">Protección anti-maldad</h3>
+                <p class="text-xs text-[var(--muted-foreground)]">Reglas automáticas para evitar que llenen los espacios con citas falsas.</p>
+              </div>
+
+              <div class="divide-y divider-line">
+                <div class="py-3 flex items-center justify-between gap-4">
+                  <div class="min-w-0">
+                    <p class="text-sm font-medium text-[var(--foreground)]">Máximo 1 turno activo por celular</p>
+                    <p class="text-xs text-[var(--muted-foreground)]">Impide que el mismo número acapare varios horarios.</p>
+                  </div>
+                  <button type="button" data-rule-toggle="maxOneActivePerPhone" aria-label="Máximo 1 turno activo por celular" class="focus-ring switch-track" data-on="true"><span class="switch-thumb"></span></button>
+                </div>
+
+                <div class="py-3 flex items-center justify-between gap-4">
+                  <div class="min-w-0">
+                    <p class="text-sm font-medium text-[var(--foreground)]">Aprobar clientes nuevos manualmente</p>
+                    <p class="text-xs text-[var(--muted-foreground)]">Clientes nuevos quedan Pendientes; los VIP se confirman solos.</p>
+                  </div>
+                  <button type="button" data-rule-toggle="requireApprovalForNew" aria-label="Aprobar clientes nuevos manualmente" class="focus-ring switch-track" data-on="true"><span class="switch-thumb"></span></button>
+                </div>
+
+                <div class="py-3 flex items-center justify-between gap-4">
+                  <div class="min-w-0">
+                    <p class="text-sm font-medium text-[var(--foreground)]">Auto-bloquear tras 2 "No llegó"</p>
+                    <p class="text-xs text-[var(--muted-foreground)]">Si un número falta 2 veces sin avisar, no podrá volver a agendar en línea.</p>
+                  </div>
+                  <button type="button" data-rule-toggle="autoBlockAfterNoShows" aria-label="Auto-bloquear tras 2 faltas" class="focus-ring switch-track" data-on="true"><span class="switch-thumb"></span></button>
+                </div>
+              </div>
+            </div>
+
+            <!-- VIP & Blocked Clients Directory -->
+            <div class="rounded-2xl bg-[var(--card)] border border-[var(--card-border)] p-4 sm:p-5 space-y-3.5">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <h3 class="text-base font-semibold text-[var(--foreground)]">Clientes frecuentes (VIP) y bloqueos</h3>
+                  <p class="text-xs text-[var(--muted-foreground)]">Los frecuentes reciben un ID (ej. VIP-01) con confirmación instantánea.</p>
+                </div>
+                <button id="btn-new-vip" type="button" class="focus-ring btn-press px-3 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold shrink-0">+ Frecuente</button>
+              </div>
+
+              <div id="clients-filter-pills" class="flex items-center gap-1.5 overflow-x-auto scrollbar-none"></div>
+
+              <div id="clients-directory-list" class="divide-y divider-line"></div>
+            </div>
+          </div>
+
+          <!-- Sub-view 3: Servicios y Horario -->
+          <div id="bpanel-config" class="hidden stage-in space-y-4">
+            <div class="rounded-2xl bg-[var(--card)] border border-[var(--card-border)] p-4 sm:p-5 space-y-3">
+              <div class="flex items-center justify-between gap-3">
+                <div>
+                  <h3 class="text-base font-semibold text-[var(--foreground)]">Servicios y precios</h3>
+                  <p class="text-xs text-[var(--muted-foreground)]">Toca Editar para ajustar cualquier corte o valor.</p>
+                </div>
+                <button id="btn-new-service" type="button" class="focus-ring btn-press px-3 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold shrink-0">+ Nuevo</button>
+              </div>
+              <div id="config-services-list" class="divide-y divider-line"></div>
+            </div>
+
+            <div class="rounded-2xl bg-[var(--card)] border border-[var(--card-border)] p-4 sm:p-5 space-y-3">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+                <div>
+                  <h3 class="text-base font-semibold text-[var(--foreground)]">Horarios habituales</h3>
+                  <p class="text-xs text-[var(--muted-foreground)]">Resumen limpio de los 7 días según cada modo.</p>
+                </div>
+                <div class="inline-flex p-0.5 rounded-xl border border-[var(--border)] bg-[var(--content)] self-start">
+                  <button id="cfg-sched-clases" type="button" class="focus-ring px-3 py-1.5 rounded-lg text-xs font-semibold">Colegio</button>
+                  <button id="cfg-sched-vacaciones" type="button" class="focus-ring px-3 py-1.5 rounded-lg text-xs font-semibold">Vacaciones</button>
+                </div>
+              </div>
+              <div id="config-schedules-list" class="divide-y divider-line"></div>
+            </div>
+
+            <div class="rounded-2xl bg-[var(--card)] border border-[var(--card-border)] p-4 sm:p-5 space-y-3">
+              <div class="flex items-center justify-between gap-3">
+                <div>
+                  <h3 class="text-base font-semibold text-[var(--foreground)]">Bloqueos activos</h3>
+                  <p class="text-xs text-[var(--muted-foreground)]">Exámenes, tareas o diligencias fuera del local.</p>
+                </div>
+                <button id="btn-cfg-new-block" type="button" class="focus-ring btn-press px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--content)] hover:bg-[var(--secondary)] text-xs font-semibold text-[var(--foreground)] shrink-0">+ Bloqueo</button>
+              </div>
+              <div id="config-blocks-list" class="divide-y divider-line"></div>
+            </div>
+          </div>
+
+          <!-- Sub-view 4: Notas J R -->
+          <div id="bpanel-notas" class="hidden stage-in space-y-4">
+            <div class="rounded-2xl bg-[var(--card)] border border-[var(--card-border)] p-4 sm:p-5 space-y-4">
+              <div>
+                <h3 class="text-base font-semibold text-[var(--foreground)]">Lista para revisar con J R</h3>
+                <p class="text-xs text-[var(--muted-foreground)]">Marca cada punto cuando definan el ajuste definitivo.</p>
+              </div>
+              <div id="notes-checklist" class="divide-y divider-line"></div>
+            </div>
+
+            <div class="rounded-2xl bg-[var(--card)] border border-[var(--card-border)] p-4 sm:p-5 space-y-3">
+              <label for="review-notes" class="block text-base font-semibold text-[var(--foreground)]">Notas y cambios pedidos</label>
+              <textarea id="review-notes" rows="4" placeholder="Ej: Sale del colegio a la 1:00 p.m., empieza a las 2:30 p.m. El fade lo cobra en $16.000. Prefiere el Monograma Urbano..." class="focus-ring w-full px-3.5 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] text-sm resize-y"></textarea>
+              <div class="flex flex-wrap items-center justify-between gap-2.5 pt-1">
+                <button id="btn-reset-demo" type="button" class="focus-ring btn-press px-3.5 py-2 rounded-xl border tint-error text-xs font-semibold">Reiniciar datos</button>
+                <button id="btn-copy-summary" type="button" class="focus-ring btn-press px-4 py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold">Copiar resumen de ajustes</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================ -->
+        <!-- VISTA 3: MARCA Y QR                              -->
+        <!-- ================================================ -->
+        <section id="view-marca" aria-label="Propuestas de logo y póster QR" class="hidden space-y-5 pb-8">
+          <div id="marca-studio-controls" class="space-y-4">
+            <div class="rounded-2xl bg-[var(--card)] border border-[var(--card-border)] p-4 sm:p-5 space-y-4">
+              <div>
+                <h2 class="font-display text-xl font-bold text-[var(--foreground)]">Identidad visual para Barber J R</h2>
+                <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Toca un logo para aplicarlo al instante en toda la app, el pase de turno y el póster QR.</p>
+              </div>
+
+              <div id="logo-options-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+            </div>
+
+            <div class="rounded-2xl bg-[var(--card)] border border-[var(--card-border)] p-4 sm:p-5 space-y-4">
+              <div class="space-y-2">
+                <p class="text-xs font-semibold text-[var(--foreground)]">Paleta de exportación</p>
+                <div id="palette-options" class="flex flex-wrap gap-2"></div>
+              </div>
+
+              <div class="rounded-2xl border border-[var(--border)] p-4 flex items-center gap-4" style="background:#101216;color:#f5f5f4;">
+                <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full p-[3px] shrink-0" style="border:2px solid #d4af64;">
+                  <div id="ig-avatar-preview" class="w-full h-full rounded-full overflow-hidden"></div>
+                </div>
+                <div class="min-w-0 space-y-0.5">
+                  <p class="text-sm font-bold" style="color:#ffffff;">barber_jr091</p>
+                  <p class="text-xs font-medium" style="color:#f0eee8;">Barber J R · Santana, Boyacá</p>
+                  <p class="text-xs leading-snug" style="color:#b4b8c2;">Degradados, corte y barba. Agenda tu turno sin esperar chat.</p>
+                  <p class="text-xs underline pt-0.5" style="color:#d4af64;">barber-jr.agenda (al publicar)</p>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap gap-2.5">
+                <button id="btn-download-png" type="button" class="focus-ring btn-press px-4 py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold">
+                  Descargar PNG (1080×1080)
+                </button>
+                <button id="btn-download-svg" type="button" class="focus-ring btn-press px-4 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--content)] hover:bg-[var(--secondary)] text-xs font-semibold text-[var(--foreground)]">
+                  Descargar SVG vectorial
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-[var(--card)] border border-[var(--card-border)] p-4 sm:p-5 space-y-4">
+            <div class="no-print flex flex-wrap items-center justify-between gap-2.5">
+              <div>
+                <h3 class="text-base font-semibold text-[var(--foreground)]">Póster QR para el espejo del local</h3>
+                <p class="text-xs text-[var(--muted-foreground)]">Listo para imprimir cuando se publique el enlace definitivo.</p>
+              </div>
+              <button id="btn-print-poster" type="button" class="focus-ring btn-press px-4 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold">Imprimir póster</button>
+            </div>
+
+            <article id="qr-poster-print" class="max-w-md mx-auto rounded-2xl p-6 text-center space-y-4" style="background:#fcfaf5;color:#141414;border:2px solid #141414;">
+              <div class="flex flex-col items-center gap-2.5">
+                <div id="poster-logo-preview" class="w-20 h-20 rounded-2xl overflow-hidden" style="border:1.5px solid #141414;"></div>
+                <p class="text-xs font-semibold uppercase tracking-widest" style="color:#525252;">Barber J R</p>
+                <h3 class="font-display text-2xl font-bold leading-tight" style="color:#141414;">AGENDA TU CORTE<br/>SIN ESPERAR</h3>
+              </div>
+
+              <div class="inline-flex flex-col items-center gap-2 p-3.5 rounded-xl" style="background:#ffffff;border:1.5px solid #d6d3cb;">
+                <div id="poster-qr-svg" class="w-40 h-40"></div>
+                <p class="text-xs max-w-[210px] leading-snug" style="color:#525252;">
+                  QR de muestra · Apuntará a tu enlace real al publicar
+                </p>
+              </div>
+
+              <div class="grid grid-cols-3 gap-2 text-left pt-3" style="border-top:1px solid #dedad1;">
+                <div>
+                  <p class="text-xs font-bold" style="color:#141414;">1. Escanea</p>
+                  <p class="text-xs leading-snug" style="color:#525252;">Con la cámara</p>
+                </div>
+                <div>
+                  <p class="text-xs font-bold" style="color:#141414;">2. Elige</p>
+                  <p class="text-xs leading-snug" style="color:#525252;">Corte y hora</p>
+                </div>
+                <div>
+                  <p class="text-xs font-bold" style="color:#141414;">3. Llega</p>
+                  <p class="text-xs leading-snug" style="color:#525252;">Sin esperar chat</p>
+                </div>
+              </div>
+
+              <p class="text-xs font-semibold pt-2.5" style="border-top:1px solid #dedad1;color:#141414;">@barber_jr091 · Santana, Boyacá</p>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <footer class="no-print text-center text-xs text-[var(--muted-foreground)] pt-2 pb-4">
+        Bosquejo interactivo · Barber J R (@barber_jr091) · Datos locales de prueba
+      </footer>
+    </div>
+  </div>
+
+  <!-- ================================================ -->
+  <!-- MODALS & SHEETS                                  -->
+  <!-- ================================================ -->
+
+  <!-- Sheet: Mis citas -->
+  <div id="modal-lookup" class="hidden no-print fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-lookup-title">
+    <div class="bg-[var(--card)] border border-[var(--card-border)] rounded-t-3xl sm:rounded-2xl w-full max-w-md p-5 space-y-4 shadow-2xl stage-in">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h3 id="modal-lookup-title" class="font-display text-lg font-bold text-[var(--foreground)]">Consultar o cancelar cita</h3>
+          <p class="text-xs text-[var(--muted-foreground)]">Busca con tu código (ej. JR-103) o tu celular.</p>
+        </div>
+        <button type="button" data-close-modal="modal-lookup" class="focus-ring p-1.5 rounded-lg text-[var(--muted-foreground)] hover:bg-[var(--secondary)]" aria-label="Cerrar">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <form id="lookup-form" class="flex gap-2">
+        <input id="input-lookup-query" type="text" placeholder="JR-103 o 3109382241" class="focus-ring flex-1 min-w-0 px-3.5 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] text-sm" />
+        <button type="submit" class="focus-ring btn-press px-4 py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold">Buscar</button>
+      </form>
+      <div id="lookup-results" class="space-y-2.5 max-h-72 overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <!-- Sheet: Walk-in -->
+  <div id="modal-walkin" class="hidden no-print fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-walkin-title">
+    <div class="bg-[var(--card)] border border-[var(--card-border)] rounded-t-3xl sm:rounded-2xl w-full max-w-md p-5 space-y-4 shadow-2xl stage-in">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h3 id="modal-walkin-title" class="font-display text-lg font-bold text-[var(--foreground)]">Cliente en silla</h3>
+          <p class="text-xs text-[var(--muted-foreground)]">Ocupa este espacio al instante en tu agenda.</p>
+        </div>
+        <button type="button" data-close-modal="modal-walkin" class="focus-ring p-1.5 rounded-lg text-[var(--muted-foreground)] hover:bg-[var(--secondary)]" aria-label="Cerrar">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <form id="walkin-form" class="space-y-3.5">
+        <div class="space-y-1">
+          <label for="walkin-name" class="block text-xs font-semibold text-[var(--foreground)]">Nombre o apodo *</label>
+          <input id="walkin-name" type="text" required placeholder="Ej: Don Luis / Vecino" class="focus-ring w-full px-3.5 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] text-sm" />
+        </div>
+        <div class="space-y-1">
+          <label for="walkin-service" class="block text-xs font-semibold text-[var(--foreground)]">Servicio *</label>
+          <select id="walkin-service" class="focus-ring w-full px-3.5 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] text-sm"></select>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div class="space-y-1">
+            <label for="walkin-date" class="block text-xs font-semibold text-[var(--foreground)]">Fecha *</label>
+            <input id="walkin-date" type="date" required class="focus-ring w-full px-3 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] text-sm tabular-nums" />
+          </div>
+          <div class="space-y-1">
+            <label for="walkin-time" class="block text-xs font-semibold text-[var(--foreground)]">Hora *</label>
+            <input id="walkin-time" type="time" required step="1800" class="focus-ring w-full px-3 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] text-sm tabular-nums" />
+          </div>
+        </div>
+        <p id="walkin-error" class="hidden text-xs font-semibold text-[var(--error)]" role="alert"></p>
+        <div class="flex justify-end gap-2 pt-1">
+          <button type="button" data-close-modal="modal-walkin" class="focus-ring px-4 py-2.5 rounded-xl border border-[var(--border)] text-xs font-semibold text-[var(--foreground)]">Cancelar</button>
+          <button type="submit" class="focus-ring btn-press px-4 py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold">Guardar turno</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Sheet: Block Time -->
+  <div id="modal-block" class="hidden no-print fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-block-title">
+    <div class="bg-[var(--card)] border border-[var(--card-border)] rounded-t-3xl sm:rounded-2xl w-full max-w-md p-5 space-y-4 shadow-2xl stage-in">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h3 id="modal-block-title" class="font-display text-lg font-bold text-[var(--foreground)]">Bloquear horario</h3>
+          <p class="text-xs text-[var(--muted-foreground)]">Ideal para exámenes, tareas o diligencias.</p>
+        </div>
+        <button type="button" data-close-modal="modal-block" class="focus-ring p-1.5 rounded-lg text-[var(--muted-foreground)] hover:bg-[var(--secondary)]" aria-label="Cerrar">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="flex flex-wrap gap-1.5">
+        <button id="preset-block-exam" type="button" class="focus-ring btn-press px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:bg-[var(--secondary)] text-xs font-medium text-[var(--foreground)]">Examen / ICFES (2 h)</button>
+        <button id="preset-block-afternoon" type="button" class="focus-ring btn-press px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:bg-[var(--secondary)] text-xs font-medium text-[var(--foreground)]">Cerrar tarde</button>
+        <button id="preset-block-fullday" type="button" class="focus-ring btn-press px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:bg-[var(--secondary)] text-xs font-medium text-[var(--foreground)]">Todo el día</button>
+      </div>
+      <form id="block-form" class="space-y-3.5">
+        <div class="space-y-1">
+          <label for="block-date" class="block text-xs font-semibold text-[var(--foreground)]">Fecha *</label>
+          <input id="block-date" type="date" required class="focus-ring w-full px-3 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] text-sm tabular-nums" />
+        </div>
+        <label class="flex items-center gap-2 text-xs font-semibold text-[var(--foreground)] cursor-pointer select-none">
+          <input id="block-fullday" type="checkbox" class="accent-[var(--primary)] w-4 h-4 rounded" />
+          Cerrar todo el día
+        </label>
+        <div id="block-time-range" class="grid grid-cols-2 gap-3">
+          <div class="space-y-1">
+            <label for="block-start" class="block text-xs font-semibold text-[var(--foreground)]">Desde</label>
+            <input id="block-start" type="time" value="15:00" class="focus-ring w-full px-3 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] text-sm tabular-nums" />
+          </div>
+          <div class="space-y-1">
+            <label for="block-end" class="block text-xs font-semibold text-[var(--foreground)]">Hasta</label>
+            <input id="block-end" type="time" value="17:00" class="focus-ring w-full px-3 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] text-sm tabular-nums" />
+          </div>
+        </div>
+        <div class="space-y-1">
+          <label for="block-reason" class="block text-xs font-semibold text-[var(--foreground)]">Motivo *</label>
+          <input id="block-reason" type="text" required placeholder="Ej: Exposición grado 11" class="focus-ring w-full px-3.5 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] text-sm" />
+        </div>
+        <p id="block-error" class="hidden text-xs font-semibold text-[var(--error)]" role="alert"></p>
+        <div class="flex justify-end gap-2 pt-1">
+          <button type="button" data-close-modal="modal-block" class="focus-ring px-4 py-2.5 rounded-xl border border-[var(--border)] text-xs font-semibold text-[var(--foreground)]">Cancelar</button>
+          <button type="submit" class="focus-ring btn-press px-4 py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold">Guardar bloqueo</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Sheet: Add VIP / Frequent Client -->
+  <div id="modal-vip" class="hidden no-print fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-vip-title">
+    <div class="bg-[var(--card)] border border-[var(--card-border)] rounded-t-3xl sm:rounded-2xl w-full max-w-md p-5 space-y-4 shadow-2xl stage-in">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h3 id="modal-vip-title" class="font-display text-lg font-bold text-[var(--foreground)]">Nuevo cliente frecuente (VIP)</h3>
+          <p class="text-xs text-[var(--muted-foreground)]">Se le asignará un ID único con confirmación automática.</p>
+        </div>
+        <button type="button" data-close-modal="modal-vip" class="focus-ring p-1.5 rounded-lg text-[var(--muted-foreground)] hover:bg-[var(--secondary)]" aria-label="Cerrar">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <form id="vip-form" class="space-y-3.5">
+        <div class="space-y-1">
+          <label for="vip-new-name" class="block text-xs font-semibold text-[var(--foreground)]">Nombre *</label>
+          <input id="vip-new-name" type="text" required placeholder="Ej: Felipe Morales" class="focus-ring w-full px-3.5 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] text-sm" />
+        </div>
+        <div class="space-y-1">
+          <label for="vip-new-phone" class="block text-xs font-semibold text-[var(--foreground)]">Celular (10 dígitos) *</label>
+          <input id="vip-new-phone" type="tel" required maxlength="10" inputmode="numeric" placeholder="Ej: 3201234567" class="focus-ring w-full px-3.5 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] text-sm tabular-nums" />
+        </div>
+        <div class="space-y-1">
+          <label for="vip-new-style" class="block text-xs font-semibold text-[var(--foreground)]">Corte o estilo habitual (opcional)</label>
+          <select id="vip-new-style" class="focus-ring w-full px-3 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] text-sm">
+            <option value="">Sin preferencia guardada</option>
+            <option value="Low fade">Low fade</option>
+            <option value="Mid fade">Mid fade</option>
+            <option value="Tijera arriba">Tijera arriba</option>
+            <option value="Con navaja">Con navaja</option>
+            <option value="Perfilar cejas">Perfilar cejas</option>
+          </select>
+        </div>
+        <p id="vip-form-error" class="hidden text-xs font-semibold text-[var(--error)]" role="alert"></p>
+        <div class="flex justify-end gap-2 pt-1">
+          <button type="button" data-close-modal="modal-vip" class="focus-ring px-4 py-2.5 rounded-xl border border-[var(--border)] text-xs font-semibold text-[var(--foreground)]">Cancelar</button>
+          <button type="submit" class="focus-ring btn-press px-4 py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold">Crear ID VIP</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Sheet: Edit / Add Service -->
+  <div id="modal-service" class="hidden no-print fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-service-title">
+    <div class="bg-[var(--card)] border border-[var(--card-border)] rounded-t-3xl sm:rounded-2xl w-full max-w-md p-5 space-y-4 shadow-2xl stage-in">
+      <div class="flex items-start justify-between gap-3">
+        <h3 id="modal-service-title" class="font-display text-lg font-bold text-[var(--foreground)]">Editar servicio</h3>
+        <button type="button" data-close-modal="modal-service" class="focus-ring p-1.5 rounded-lg text-[var(--muted-foreground)] hover:bg-[var(--secondary)]" aria-label="Cerrar">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <form id="service-form" class="space-y-3.5">
+        <input id="srv-edit-id" type="hidden" />
+        <div class="space-y-1">
+          <label for="srv-edit-name" class="block text-xs font-semibold text-[var(--foreground)]">Nombre *</label>
+          <input id="srv-edit-name" type="text" required class="focus-ring w-full px-3.5 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] text-sm" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div class="space-y-1">
+            <label for="srv-edit-category" class="block text-xs font-semibold text-[var(--foreground)]">Categoría</label>
+            <select id="srv-edit-category" class="focus-ring w-full px-3 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] text-sm">
+              <option value="cortes">Cortes</option>
+              <option value="barba">Barba y cejas</option>
+              <option value="combos">Combos</option>
+            </select>
+          </div>
+          <div class="space-y-1">
+            <label for="srv-edit-duration" class="block text-xs font-semibold text-[var(--foreground)]">Minutos *</label>
+            <input id="srv-edit-duration" type="number" required min="10" max="180" step="5" class="focus-ring w-full px-3 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] text-sm tabular-nums" />
+          </div>
+        </div>
+        <div class="space-y-1">
+          <label for="srv-edit-price" class="block text-xs font-semibold text-[var(--foreground)]">Precio COP *</label>
+          <input id="srv-edit-price" type="number" required min="1000" step="500" class="focus-ring w-full px-3.5 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] text-sm tabular-nums" />
+        </div>
+        <div class="space-y-1">
+          <label for="srv-edit-desc" class="block text-xs font-semibold text-[var(--foreground)]">Descripción corta</label>
+          <input id="srv-edit-desc" type="text" placeholder="Ej: Incluye limpieza de cuello" class="focus-ring w-full px-3.5 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] text-sm" />
+        </div>
+        <label class="flex items-center gap-2 text-xs font-semibold text-[var(--foreground)] cursor-pointer select-none">
+          <input id="srv-edit-popular" type="checkbox" class="accent-[var(--primary)] w-4 h-4 rounded" />
+          Destacar como "Más pedido"
+        </label>
+        <div class="flex items-center justify-between gap-2 pt-2">
+          <button id="btn-delete-service-modal" type="button" class="focus-ring btn-press px-3.5 py-2 rounded-xl border tint-error text-xs font-semibold">Eliminar</button>
+          <div class="flex gap-2">
+            <button type="button" data-close-modal="modal-service" class="focus-ring px-4 py-2 rounded-xl border border-[var(--border)] text-xs font-semibold text-[var(--foreground)]">Cancelar</button>
+            <button type="submit" class="focus-ring btn-press px-4 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold">Guardar</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Sheet: Edit Day Schedule -->
+  <div id="modal-schedule" class="hidden no-print fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-schedule-title">
+    <div class="bg-[var(--card)] border border-[var(--card-border)] rounded-t-3xl sm:rounded-2xl w-full max-w-md p-5 space-y-4 shadow-2xl stage-in">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h3 id="modal-schedule-title" class="font-display text-lg font-bold text-[var(--foreground)]">Editar horario</h3>
+          <p id="modal-schedule-subtitle" class="text-xs text-[var(--muted-foreground)]"></p>
+        </div>
+        <button type="button" data-close-modal="modal-schedule" class="focus-ring p-1.5 rounded-lg text-[var(--muted-foreground)] hover:bg-[var(--secondary)]" aria-label="Cerrar">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <form id="schedule-form" class="space-y-3.5">
+        <input id="sch-edit-dow" type="hidden" />
+        <label class="flex items-center gap-2 text-xs font-semibold text-[var(--foreground)] cursor-pointer select-none">
+          <input id="sch-edit-enabled" type="checkbox" class="accent-[var(--primary)] w-4 h-4 rounded" />
+          Abrir este día
+        </label>
+        <div id="sch-times-wrap" class="space-y-3">
+          <div class="grid grid-cols-2 gap-3">
+            <div class="space-y-1">
+              <label for="sch-edit-start" class="block text-xs font-semibold text-[var(--foreground)]">Abre</label>
+              <input id="sch-edit-start" type="time" class="focus-ring w-full px-3 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] text-sm tabular-nums" />
+            </div>
+            <div class="space-y-1">
+              <label for="sch-edit-end" class="block text-xs font-semibold text-[var(--foreground)]">Cierra</label>
+              <input id="sch-edit-end" type="time" class="focus-ring w-full px-3 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] text-sm tabular-nums" />
+            </div>
+          </div>
+          <label class="flex items-center gap-2 text-xs font-semibold text-[var(--foreground)] cursor-pointer select-none">
+            <input id="sch-edit-lunch-enabled" type="checkbox" class="accent-[var(--primary)] w-4 h-4 rounded" />
+            Pausa de almuerzo
+          </label>
+          <div id="sch-lunch-wrap" class="grid grid-cols-2 gap-3">
+            <div class="space-y-1">
+              <label for="sch-edit-lunch-start" class="block text-xs font-semibold text-[var(--foreground)]">Inicio almuerzo</label>
+              <input id="sch-edit-lunch-start" type="time" class="focus-ring w-full px-3 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] text-sm tabular-nums" />
+            </div>
+            <div class="space-y-1">
+              <label for="sch-edit-lunch-end" class="block text-xs font-semibold text-[var(--foreground)]">Fin almuerzo</label>
+              <input id="sch-edit-lunch-end" type="time" class="focus-ring w-full px-3 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] text-sm tabular-nums" />
+            </div>
+          </div>
+        </div>
+        <div class="flex flex-col gap-2 pt-2 border-t divider-line">
+          <button id="btn-apply-weekdays" type="button" class="focus-ring btn-press w-full py-2.5 px-3 rounded-xl border border-[var(--border)] bg-[var(--content)] hover:bg-[var(--secondary)] text-xs font-semibold text-[var(--foreground)]">
+            Aplicar este horario a Lun–Vie
+          </button>
+          <div class="flex justify-end gap-2">
+            <button type="button" data-close-modal="modal-schedule" class="focus-ring px-4 py-2.5 rounded-xl border border-[var(--border)] text-xs font-semibold text-[var(--foreground)]">Cancelar</button>
+            <button type="submit" class="focus-ring btn-press px-5 py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold">Guardar</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Single Centered Toast Slot -->
+  <div id="toast-container" class="no-print fixed bottom-20 left-1/2 -translate-x-1/2 z-50 px-4 w-full max-w-sm flex justify-center pointer-events-none" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'barber_jr_prototype_v3';
+      let memoryFallback = null;
+
+      /* ===========================================
+         HELPERS
+         =========================================== */
+      function normalizePhone(val) {
+        return String(val || '').replace(/\D/g, '').slice(0, 10);
+      }
+
+      function formatLocalDate(d) {
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      }
+
+      function parseLocalDate(dateStr) {
+        const [y, m, d] = dateStr.split('-').map(Number);
+        return new Date(y, m - 1, d);
+      }
+
+      function addDays(dateStr, delta) {
+        const d = parseLocalDate(dateStr);
+        d.setDate(d.getDate() + delta);
+        return formatLocalDate(d);
+      }
+
+      function toMinutes(hhmm) {
+        const [h, m] = hhmm.split(':').map(Number);
+        return h * 60 + m;
+      }
+
+      function fromMinutes(mins) {
+        return `${String(Math.floor(mins / 60)).padStart(2, '0')}:${String(mins % 60).padStart(2, '0')}`;
+      }
+
+      function formatTime12h(hhmm) {
+        if (!hhmm) return '—';
+        const [hRaw, m] = hhmm.split(':').map(Number);
+        const period = hRaw >= 12 ? 'p.m.' : 'a.m.';
+        const h12 = hRaw % 12 === 0 ? 12 : hRaw % 12;
+        return `${h12}:${String(m).padStart(2, '0')} ${period}`;
+      }
+
+      function formatCOP(amount) {
+        return '$' + (Number(amount) || 0).toLocaleString('es-CO');
+      }
+
+      function escapeHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      const DAY_NAMES_FULL = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
+      const DAY_NAMES_SHORT = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
+      const MONTH_NAMES_SHORT = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+
+      function formatDayShort(dateStr, todayStr) {
+        if (dateStr === todayStr) return 'Hoy';
+        if (dateStr === addDays(todayStr, 1)) return 'Mañ';
+        return DAY_NAMES_SHORT[parseLocalDate(dateStr).getDay()];
+      }
+
+      function formatDayLabel(dateStr, todayStr) {
+        const d = parseLocalDate(dateStr);
+        if (dateStr === todayStr) return `Hoy ${d.getDate()} ${MONTH_NAMES_SHORT[d.getMonth()]}`;
+        if (dateStr === addDays(todayStr, 1)) return `Mañana ${d.getDate()} ${MONTH_NAMES_SHORT[d.getMonth()]}`;
+        return `${DAY_NAMES_SHORT[d.getDay()]} ${d.getDate()} ${MONTH_NAMES_SHORT[d.getMonth()]}`;
+      }
+
+      function formatFullDateLabel(dateStr, todayStr) {
+        const d = parseLocalDate(dateStr);
+        const base = `${DAY_NAMES_FULL[d.getDay()]} ${d.getDate()} de ${MONTH_NAMES_SHORT[d.getMonth()]}`;
+        if (dateStr === todayStr) return `Hoy (${base})`;
+        if (dateStr === addDays(todayStr, 1)) return `Mañana (${base})`;
+        return base;
+      }
+
+      function formatVipCode(num) {
+        return `VIP-${String(num).padStart(2, '0')}`;
+      }
+
+      /* ===========================================
+         BRAND LOGOS & EXPORT PALETTES
+         =========================================== */
+      const LOGO_OPTIONS = [
+        { id: 'emblema', name: 'Emblema Clásico', desc: 'Escudo de barbería con iniciales J R y tijera minimalista.' },
+        { id: 'monograma', name: 'Monograma Urbano', desc: 'Octágono geométrico con JR en corte diagonal y sello 091.' },
+        { id: 'sello', name: 'Sello Circular', desc: 'Insignia redonda limpia con J·R y sello SANTANA.' }
+      ];
+
+      const EXPORT_PALETTES = [
+        { id: 'negro_dorado', name: 'Negro y Dorado', bg: '#121316', fg: '#f6f2e8', accent: '#d4af64' },
+        { id: 'blanco_negro', name: 'Blanco y Negro', bg: '#fcfaf5', fg: '#141414', accent: '#141414' },
+        { id: 'marino_crema', name: 'Marino y Crema', bg: '#112136', fg: '#f4efe2', accent: '#d6ba82' }
+      ];
+
+      const STYLE_CHIPS = ['Low fade', 'Mid fade', 'Tijera arriba', 'Con navaja', 'Perfilar cejas'];
+
+      function getPalette(id) {
+        return EXPORT_PALETTES.find(p => p.id === id) || EXPORT_PALETTES[0];
+      }
+
+      function buildLogoSVG(logoId, palette, sizeAttr) {
+        const bg = palette.bg, fg = palette.fg, acc = palette.accent;
+        const sizeProps = sizeAttr ? `width="${sizeAttr}" height="${sizeAttr}"` : `style="width:100%;height:100%;display:block;"`;
+
+        if (logoId === 'monograma') {
+          return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" ${sizeProps} role="img" aria-label="Logo Barber J R Monograma Urbano">
+  <rect width="240" height="240" fill="${bg}"/>
+  <polygon points="78,24 162,24 216,78 216,162 162,216 78,216 24,162 24,78" fill="none" stroke="${acc}" stroke-width="7" stroke-linejoin="round"/>
+  <polygon points="84,36 156,36 204,84 204,156 156,204 84,204 36,156 36,84" fill="none" stroke="${fg}" stroke-opacity="0.28" stroke-width="2" stroke-linejoin="round"/>
+  <text x="120" y="138" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="84" font-weight="900" letter-spacing="-3" fill="${fg}">JR</text>
+  <line x1="48" y1="158" x2="192" y2="74" stroke="${bg}" stroke-width="8"/>
+  <line x1="48" y1="158" x2="192" y2="74" stroke="${acc}" stroke-width="3.5" stroke-linecap="round"/>
+  <text x="120" y="68" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" letter-spacing="5" fill="${acc}">BARBER</text>
+  <text x="120" y="180" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" letter-spacing="6" fill="${fg}">091</text>
+</svg>`;
+        }
+
+        if (logoId === 'sello') {
+          return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" ${sizeProps} role="img" aria-label="Logo Barber J R Sello Circular">
+  <rect width="240" height="240" fill="${bg}"/>
+  <circle cx="120" cy="120" r="98" fill="none" stroke="${acc}" stroke-width="5"/>
+  <circle cx="120" cy="120" r="88" fill="none" stroke="${fg}" stroke-opacity="0.35" stroke-width="1.8" stroke-dasharray="4 4"/>
+  <line x1="56" y1="84" x2="184" y2="84" stroke="${acc}" stroke-width="2"/>
+  <line x1="56" y1="156" x2="184" y2="156" stroke="${acc}" stroke-width="2"/>
+  <text x="120" y="68" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" letter-spacing="5" fill="${acc}">BARBER</text>
+  <text x="120" y="138" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="60" font-weight="700" letter-spacing="4" fill="${fg}">J·R</text>
+  <text x="120" y="182" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" letter-spacing="3.5" fill="${fg}">SANTANA</text>
+</svg>`;
+        }
+
+        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" ${sizeProps} role="img" aria-label="Logo Barber J R Emblema Clásico">
+  <rect width="240" height="240" fill="${bg}"/>
+  <path d="M120 22 L196 46 L196 124 C196 168 164 198 120 218 C76 198 44 168 44 124 L44 46 Z" fill="none" stroke="${acc}" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M120 34 L184 54 L184 122 C184 159 156 186 120 203 C84 186 56 159 56 122 L56 54 Z" fill="none" stroke="${fg}" stroke-opacity="0.3" stroke-width="1.8" stroke-linejoin="round"/>
+  <g stroke="${acc}" stroke-width="3.2" fill="none" stroke-linecap="round">
+    <line x1="100" y1="60" x2="140" y2="82"/>
+    <line x1="140" y1="60" x2="100" y2="82"/>
+    <circle cx="96" cy="84" r="5"/>
+    <circle cx="144" cy="84" r="5"/>
+  </g>
+  <text x="120" y="139" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="54" font-weight="700" letter-spacing="2" fill="${fg}">J R</text>
+  <line x1="82" y1="151" x2="158" y2="151" stroke="${acc}" stroke-width="2.2"/>
+  <text x="120" y="172" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" letter-spacing="3" fill="${acc}">BARBER</text>
+</svg>`;
+      }
+
+      function buildDemoQRSVG() {
+        const size = 25, cell = 8, quiet = 16, total = size * cell + quiet * 2;
+        function isFinder(r, c, fr, fc) {
+          const dr = r - fr, dc = c - fc;
+          if (dr < 0 || dr > 6 || dc < 0 || dc > 6) return null;
+          if (dr === 0 || dr === 6 || dc === 0 || dc === 6) return 1;
+          if (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4) return 1;
+          return 0;
+        }
+        let rects = '';
+        for (let r = 0; r < size; r++) {
+          for (let c = 0; c < size; c++) {
+            let bit = isFinder(r, c, 0, 0);
+            if (bit === null) bit = isFinder(r, c, 0, size - 7);
+            if (bit === null) bit = isFinder(r, c, size - 7, 0);
+            if (bit === null) {
+              if ((r === 7 && c <= 7) || (c === 7 && r <= 7)) bit = 0;
+              else if ((r === 7 && c >= size - 8) || (c === size - 8 && r <= 7)) bit = 0;
+              else if ((r === size - 8 && c <= 7) || (c === 7 && r >= size - 8)) bit = 0;
+            }
+            if (bit === null && r >= 16 && r <= 20 && c >= 16 && c <= 20) {
+              const ar = r - 16, ac = c - 16;
+              bit = (ar === 0 || ar === 4 || ac === 0 || ac === 4 || (ar === 2 && ac === 2)) ? 1 : 0;
+            }
+            if (bit === null && (r === 6 || c === 6)) bit = (r + c) % 2 === 0 ? 1 : 0;
+            if (bit === null) {
+              const h = ((r * 37 + c * 91 + r * c * 13 + 73) ^ (r * 19 + c * 29)) & 255;
+              bit = (h % 100) < 48 ? 1 : 0;
+            }
+            if (bit === 1) {
+              rects += `<rect x="${quiet + c * cell}" y="${quiet + r * cell}" width="${cell}" height="${cell}" rx="1.2" fill="#141414"/>`;
+            }
+          }
+        }
+        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${total} ${total}" style="width:100%;height:100%;display:block;" role="img" aria-label="Código QR de muestra para Barber J R"><rect width="${total}" height="${total}" fill="#ffffff" rx="8"/>${rects}</svg>`;
+      }
+
+      /* ===========================================
+         DEFAULT SEED STATE
+         =========================================== */
+      function buildDefaultSchedules() {
+        return {
+          clases: {
+            0: { enabled: true, start: '09:00', end: '16:00', lunchEnabled: false, lunchStart: '12:30', lunchEnd: '13:30' },
+            1: { enabled: true, start: '14:00', end: '19:30', lunchEnabled: false, lunchStart: '12:30', lunchEnd: '13:30' },
+            2: { enabled: true, start: '14:00', end: '19:30', lunchEnabled: false, lunchStart: '12:30', lunchEnd: '13:30' },
+            3: { enabled: true, start: '14:00', end: '19:30', lunchEnabled: false, lunchStart: '12:30', lunchEnd: '13:30' },
+            4: { enabled: true, start: '14:00', end: '19:30', lunchEnabled: false, lunchStart: '12:30', lunchEnd: '13:30' },
+            5: { enabled: true, start: '14:00', end: '19:30', lunchEnabled: false, lunchStart: '12:30', lunchEnd: '13:30' },
+            6: { enabled: true, start: '08:00', end: '20:00', lunchEnabled: true, lunchStart: '12:30', lunchEnd: '13:30' }
+          },
+          vacaciones: {
+            0: { enabled: true, start: '09:00', end: '16:00', lunchEnabled: false, lunchStart: '12:30', lunchEnd: '13:30' },
+            1: { enabled: true, start: '08:00', end: '19:30', lunchEnabled: true, lunchStart: '12:30', lunchEnd: '13:30' },
+            2: { enabled: true, start: '08:00', end: '19:30', lunchEnabled: true, lunchStart: '12:30', lunchEnd: '13:30' },
+            3: { enabled: true, start: '08:00', end: '19:30', lunchEnabled: true, lunchStart: '12:30', lunchEnd: '13:30' },
+            4: { enabled: true, start: '08:00', end: '19:30', lunchEnabled: true, lunchStart: '12:30', lunchEnd: '13:30' },
+            5: { enabled: true, start: '08:00', end: '19:30', lunchEnabled: true, lunchStart: '12:30', lunchEnd: '13:30' },
+            6: { enabled: true, start: '08:00', end: '20:00', lunchEnabled: true, lunchStart: '12:30', lunchEnd: '13:30' }
+          }
+        };
+      }
+
+      function buildDefaultServices() {
+        return [
+          { id: 'srv-fade', name: 'Fade / Degradado', category: 'cortes', desc: 'Bajo, medio o alto con transición limpia.', duration: 45, price: 18000, active: true, popular: true },
+          { id: 'srv-combo', name: 'Combo Corte + Barba', category: 'combos', desc: 'Corte completo más arreglo y perfilado de barba.', duration: 60, price: 25000, active: true, popular: true },
+          { id: 'srv-clasico', name: 'Corte Clásico', category: 'cortes', desc: 'Tijera o máquina con acabado natural.', duration: 30, price: 15000, active: true, popular: false },
+          { id: 'srv-barba', name: 'Barba y Perfilado', category: 'barba', desc: 'Recorte parejo y contornos con navaja.', duration: 20, price: 10000, active: true, popular: false },
+          { id: 'srv-cejas', name: 'Cejas y Diseño / Líneas', category: 'barba', desc: 'Perfilado limpio o línea sencilla.', duration: 15, price: 8000, active: true, popular: false },
+          { id: 'srv-nino', name: 'Corte Niño', category: 'cortes', desc: 'Corte cómodo para niños en edad escolar.', duration: 30, price: 12000, active: true, popular: false }
+        ];
+      }
+
+      function buildDefaultClients() {
+        return [
+          { id: 'cli-1', name: 'Santiago Pardo', phone: '3114829012', vip: true, vipId: 'VIP-01', visits: 4, noShows: 0, blocked: false, blockReason: '', favoriteStyle: 'Mid fade' },
+          { id: 'cli-2', name: 'Andrés Pinzón', phone: '3127456610', vip: true, vipId: 'VIP-02', visits: 3, noShows: 0, blocked: false, blockReason: '', favoriteStyle: 'Con navaja' },
+          { id: 'cli-3', name: 'Camilo Quiroga', phone: '3109382241', vip: false, vipId: '', visits: 1, noShows: 0, blocked: false, blockReason: '', favoriteStyle: '' },
+          { id: 'cli-4', name: 'Número prueba bloqueado', phone: '3000000000', vip: false, vipId: '', visits: 0, noShows: 2, blocked: true, blockReason: '2 faltas sin aviso (ejemplo anti-maldad)', favoriteStyle: '' }
+        ];
+      }
+
+      function findNextWeekday(startDateStr) {
+        for (let i = 1; i <= 7; i++) {
+          const cur = addDays(startDateStr, i);
+          const dow = parseLocalDate(cur).getDay();
+          if (dow >= 1 && dow <= 5) return cur;
+        }
+        return addDays(startDateStr, 1);
+      }
+
+      function pickValidSeedTime(sched, preferredHHMM, durationMins, usedRanges) {
+        const startMin = toMinutes(sched.start);
+        const endMin = toMinutes(sched.end);
+        const candidates = [toMinutes(preferredHHMM)];
+        for (let t = startMin; t + durationMins <= endMin; t += 30) {
+          if (t !== candidates[0]) candidates.push(t);
+        }
+        for (const t of candidates) {
+          if (t < startMin || t + durationMins > endMin) continue;
+          if (sched.lunchEnabled) {
+            const ls = toMinutes(sched.lunchStart), le = toMinutes(sched.lunchEnd);
+            if (t < le && t + durationMins > ls) continue;
+          }
+          if (!usedRanges.some(r => t < r.end && t + durationMins > r.start)) {
+            usedRanges.push({ start: t, end: t + durationMins });
+            return fromMinutes(t);
+          }
+        }
+        return null;
+      }
+
+      function buildInitialState() {
+        const todayStr = formatLocalDate(new Date());
+        const tomorrowStr = addDays(todayStr, 1);
+        const schedules = buildDefaultSchedules();
+        const services = buildDefaultServices();
+        const mode = 'clases';
+        const todaySched = schedules[mode][parseLocalDate(todayStr).getDay()];
+        const tomorrowSched = schedules[mode][parseLocalDate(tomorrowStr).getDay()];
+        const usedToday = [], usedTomorrow = [];
+        const appointments = [];
+        let codeSeq = 101;
+
+        function addSeed(dateStr, sched, used, preferred, clientName, phone, serviceId, status, note, vipId) {
+          const srv = services.find(s => s.id === serviceId);
+          const time = pickValidSeedTime(sched, preferred, srv.duration, used);
+          if (!time) return;
+          appointments.push({
+            id: `apt-${codeSeq}`, code: `JR-${codeSeq}`, date: dateStr, time,
+            duration: srv.duration, price: srv.price, serviceId: srv.id, serviceName: srv.name,
+            clientName, phone, note: note || '', status, vipId: vipId || '', source: 'web',
+            createdAt: new Date().toISOString()
+          });
+          codeSeq++;
+        }
+
+        addSeed(todayStr, todaySched, usedToday, '14:30', 'Santiago Pardo', '3114829012', 'srv-fade', 'atendida', 'Mid fade', 'VIP-01');
+        addSeed(todayStr, todaySched, usedToday, '16:00', 'Andrés Pinzón', '3127456610', 'srv-combo', 'confirmada', 'Con navaja', 'VIP-02');
+        addSeed(todayStr, todaySched, usedToday, '17:30', 'Camilo Quiroga', '3109382241', 'srv-clasico', 'pendiente', 'Saliendo del trabajo', '');
+        addSeed(tomorrowStr, tomorrowSched, usedTomorrow, '15:00', 'Juan David Sierra', '3145120934', 'srv-fade', 'confirmada', 'Low fade', '');
+        addSeed(tomorrowStr, tomorrowSched, usedTomorrow, '16:30', 'Mateo Castellanos', '3138804421', 'srv-barba', 'pendiente', 'Perfilar cejas', '');
+
+        return {
+          mode,
+          selectedLogo: 'emblema',
+          exportPalette: 'negro_dorado',
+          nextCode: codeSeq,
+          nextVipNumber: 3,
+          rules: {
+            maxOneActivePerPhone: true,
+            requireApprovalForNew: true,
+            autoBlockAfterNoShows: true,
+            noShowLimit: 2
+          },
+          clients: buildDefaultClients(),
+          schedules,
+          services,
+          appointments,
+          blocks: [{
+            id: 'blk-seed-1',
+            date: findNextWeekday(todayStr),
+            fullDay: false,
+            start: '17:30',
+            end: '19:30',
+            reason: 'Tarea / simulacro ICFES grado 11'
+          }],
+          checklist: [
+            { id: 'chk-1', label: 'Confirmar precios reales en COP y duración de cada corte', done: false },
+            { id: 'chk-2', label: 'Definir hora exacta de apertura entre semana (después del colegio)', done: false },
+            { id: 'chk-3', label: 'Confirmar horario de sábados, domingos y festivos', done: false },
+            { id: 'chk-4', label: 'Decidir reglas anti-maldad (1 turno por celular, 2 faltas = bloqueo)', done: false },
+            { id: 'chk-5', label: 'Definir premio para clientes frecuentes (ej. 5 cortes + beneficio)', done: false },
+            { id: 'chk-6', label: 'Elegir cuál de los 3 logos le gusta más', done: false }
+          ],
+          reviewNotes: ''
+        };
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const p = JSON.parse(raw);
+            if (p && p.schedules && Array.isArray(p.services) && Array.isArray(p.appointments) && p.rules && Array.isArray(p.clients)) {
+              return p;
+            }
+          }
+        } catch (_) {
+          if (memoryFallback) return memoryFallback;
+        }
+        const fresh = buildInitialState();
+        saveState(fresh);
+        return fresh;
+      }
+
+      function saveState(next) {
+        memoryFallback = next;
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(next)); } catch (_) {}
+      }
+
+      let state = loadState();
+      const TODAY_STR = formatLocalDate(new Date());
+
+      const ui = {
+        activeView: 'cliente',
+        phoneFrame: false,
+        clientStep: 1,
+        serviceCatFilter: 'all',
+        clientServiceId: (state.services.find(s => s.active) || state.services[0]).id,
+        clientDate: TODAY_STR,
+        clientTime: '',
+        selectedChips: [],
+        recognizedClientId: null,
+        showStep2VipBox: false,
+        lastBookedId: null,
+        barberTab: 'agenda',
+        agendaDate: TODAY_STR,
+        showFreeSlots: true,
+        clientsFilter: 'all', // all | vip | blocked
+        configSchedMode: state.mode,
+        highlightedAptId: null
+      };
+
+      /* ===========================================
+         CLIENT & VIP HELPERS
+         =========================================== */
+      function getClientByPhone(phone) {
+        const p = normalizePhone(phone);
+        if (!p) return null;
+        return state.clients.find(c => normalizePhone(c.phone) === p) || null;
+      }
+
+      function getClientByVipId(rawCode) {
+        const code = String(rawCode || '').trim().toUpperCase();
+        if (!code) return null;
+        return state.clients.find(c => c.vip && c.vipId && c.vipId.toUpperCase() === code) || null;
+      }
+
+      function getRecognizedClient() {
+        if (!ui.recognizedClientId) return null;
+        return state.clients.find(c => c.id === ui.recognizedClientId) || null;
+      }
+
+      function getActiveBookingForPhone(phone) {
+        const p = normalizePhone(phone);
+        if (!p) return null;
+        return state.appointments.find(a =>
+          normalizePhone(a.phone) === p && (a.status === 'pendiente' || a.status === 'confirmada')
+        ) || null;
+      }
+
+      function ensureClientRecord(name, phone) {
+        const p = normalizePhone(phone);
+        if (!p) return null;
+        let cli = getClientByPhone(p);
+        if (!cli) {
+          cli = {
+            id: `cli-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+            name: name || 'Cliente',
+            phone: p,
+            vip: false,
+            vipId: '',
+            visits: 0,
+            noShows: 0,
+            blocked: false,
+            blockReason: '',
+            favoriteStyle: ''
+          };
+          state.clients.push(cli);
+        }
+        return cli;
+      }
+
+      function applyRecognizedVip(cli) {
+        if (!cli || !cli.vip || cli.blocked) return false;
+        ui.recognizedClientId = cli.id;
+        const nameInput = document.getElementById('input-client-name');
+        const phoneInput = document.getElementById('input-client-phone');
+        const vipInput = document.getElementById('input-vip-id');
+        if (nameInput) nameInput.value = cli.name;
+        if (phoneInput) phoneInput.value = cli.phone;
+        if (vipInput) vipInput.value = cli.vipId;
+        if (cli.favoriteStyle && !ui.selectedChips.includes(cli.favoriteStyle)) {
+          ui.selectedChips = [cli.favoriteStyle];
+        }
+        document.getElementById('booking-form-error').classList.add('hidden');
+        return true;
+      }
+
+      /* ===========================================
+         AVAILABILITY ENGINE
+         =========================================== */
+      function getDaySchedule(dateStr, modeOverride) {
+        const mode = modeOverride || state.mode;
+        return state.schedules[mode][parseLocalDate(dateStr).getDay()];
+      }
+
+      function isTimeRangeBlocked(dateStr, startMin, endMin) {
+        return state.blocks.some(b => {
+          if (b.date !== dateStr) return false;
+          if (b.fullDay) return true;
+          return startMin < toMinutes(b.end) && endMin > toMinutes(b.start);
+        });
+      }
+
+      function hasAppointmentConflict(dateStr, startMin, endMin) {
+        return state.appointments.some(a => {
+          if (a.date !== dateStr) return false;
+          if (a.status === 'cancelada' || a.status === 'no_llego') return false;
+          const as = toMinutes(a.time);
+          return startMin < as + Number(a.duration || 30) && endMin > as;
+        });
+      }
+
+      function getAvailableSlots(dateStr, durationMins) {
+        const sched = getDaySchedule(dateStr);
+        if (!sched || !sched.enabled) return [];
+        if (state.blocks.some(b => b.date === dateStr && b.fullDay)) return [];
+        const dur = Number(durationMins) || 30;
+        const startMin = toMinutes(sched.start), endMin = toMinutes(sched.end);
+        const slots = [];
+        for (let t = startMin; t + dur <= endMin; t += 30) {
+          if (sched.lunchEnabled && t < toMinutes(sched.lunchEnd) && t + dur > toMinutes(sched.lunchStart)) continue;
+          if (isTimeRangeBlocked(dateStr, t, t + dur)) continue;
+          if (hasAppointmentConflict(dateStr, t, t + dur)) continue;
+          slots.push(fromMinutes(t));
+        }
+        return slots;
+      }
+
+      function getActiveService() {
+        let srv = state.services.find(s => s.id === ui.clientServiceId && s.active);
+        if (!srv) {
+          srv = state.services.find(s => s.active) || state.services[0];
+          ui.clientServiceId = srv ? srv.id : null;
+        }
+        return srv;
+      }
+
+      /* ===========================================
+         TOAST & MODALS
+         =========================================== */
+      let activeToastTimer = null;
+      function showToast(message, tone) {
+        const container = document.getElementById('toast-container');
+        if (activeToastTimer) { clearTimeout(activeToastTimer); activeToastTimer = null; }
+        container.innerHTML = '';
+        const el = document.createElement('div');
+        const cls = tone === 'error' ? 'tint-error' : tone === 'warning' ? 'tint-warning' : 'tint-success';
+        el.className = `toast-in pointer-events-auto px-4 py-2.5 rounded-full border text-xs font-semibold shadow-xl flex items-center gap-2 ${cls}`;
+        el.style.backgroundColor = 'var(--card)';
+        const dot = document.createElement('span');
+        dot.className = 'w-2 h-2 rounded-full shrink-0';
+        dot.style.backgroundColor = tone === 'error' ? 'var(--error)' : tone === 'warning' ? 'var(--warning)' : 'var(--success)';
+        const txt = document.createElement('span');
+        txt.style.color = 'var(--foreground)';
+        txt.textContent = message;
+        el.appendChild(dot);
+        el.appendChild(txt);
+        container.appendChild(el);
+        activeToastTimer = setTimeout(() => {
+          el.style.opacity = '0';
+          setTimeout(() => { if (el.parentNode) el.remove(); }, 200);
+          activeToastTimer = null;
+        }, 2800);
+      }
+
+      function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
+      function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+      /* ===========================================
+         RENDER: SHELL & MASTHEAD
+         =========================================== */
+      function renderChrome() {
+        const shell = document.getElementById('app-shell');
+        if (ui.phoneFrame) {
+          shell.className = 'mx-auto transition-ui phone-frame-active';
+          document.getElementById('label-toggle-phone').textContent = 'Vista amplia';
+        } else {
+          const maxW = ui.activeView === 'cliente' ? 'max-w-[560px]' : 'max-w-[820px]';
+          shell.className = `mx-auto transition-ui ${maxW}`;
+          document.getElementById('label-toggle-phone').textContent = 'Marco celular';
+        }
+
+        document.querySelectorAll('.top-tab-btn').forEach(btn => {
+          const active = btn.dataset.view === ui.activeView;
+          btn.setAttribute('aria-selected', active ? 'true' : 'false');
+          btn.className = `top-tab-btn focus-ring btn-press transition-ui inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap ${active ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}`;
+        });
+
+        const pending = state.appointments.filter(a => a.status === 'pendiente').length;
+        const badge = document.getElementById('top-pending-badge');
+        if (pending > 0) {
+          badge.textContent = String(pending);
+          badge.classList.remove('hidden');
+        } else {
+          badge.classList.add('hidden');
+        }
+
+        const pal = getPalette(state.exportPalette);
+        document.getElementById('masthead-logo').innerHTML = buildLogoSVG(state.selectedLogo, pal);
+        const todaySched = getDaySchedule(TODAY_STR);
+        const modeTxt = state.mode === 'clases' ? 'Horario colegio' : 'Modo vacaciones';
+        document.getElementById('masthead-live-status').textContent = todaySched && todaySched.enabled
+          ? `Hoy ${formatTime12h(todaySched.start)} – ${formatTime12h(todaySched.end)} · ${modeTxt}`
+          : `Hoy cerrado · ${modeTxt}`;
+
+        document.getElementById('btn-open-lookup').classList.toggle('hidden', ui.activeView !== 'cliente');
+        document.getElementById('view-cliente').classList.toggle('hidden', ui.activeView !== 'cliente');
+        document.getElementById('view-barbero').classList.toggle('hidden', ui.activeView !== 'barbero');
+        document.getElementById('view-marca').classList.toggle('hidden', ui.activeView !== 'marca');
+      }
+
+      /* ===========================================
+         RENDER: VISTA 1 — CLIENTE
+         =========================================== */
+      function renderClientView() {
+        const activeSrv = getActiveService();
+        const vipCli = getRecognizedClient();
+        const stepper = document.getElementById('client-stepper');
+        const stage = document.getElementById('client-stage');
+        const ticket = document.getElementById('client-ticket-view');
+        const sticky = document.getElementById('client-sticky-cta');
+
+        if (ui.clientStep === 4 && ui.lastBookedId) {
+          const apt = state.appointments.find(a => a.id === ui.lastBookedId);
+          if (apt) {
+            stepper.classList.add('hidden');
+            stage.classList.add('hidden');
+            sticky.classList.add('hidden');
+            ticket.classList.remove('hidden');
+
+            const isAutoConfirmed = apt.status === 'confirmada';
+            const linkedCli = apt.phone ? getClientByPhone(apt.phone) : null;
+            document.getElementById('ticket-logo').innerHTML = buildLogoSVG(state.selectedLogo, getPalette(state.exportPalette));
+            document.getElementById('ticket-code').textContent = apt.code;
+
+            const pill = document.getElementById('ticket-status-pill');
+            const eye = document.getElementById('ticket-eyebrow');
+            const vipNote = document.getElementById('ticket-vip-note');
+
+            if (apt.vipId && isAutoConfirmed) {
+              eye.textContent = 'Confirmado al instante';
+              pill.className = 'inline-flex items-center px-3 py-1 rounded-full border text-xs font-semibold tint-success';
+              pill.textContent = `★ Cliente frecuente (${apt.vipId})`;
+              const nextVisitNum = (linkedCli ? linkedCli.visits : 0) + 1;
+              vipNote.textContent = nextVisitNum % 5 === 0
+                ? `Visita #${nextVisitNum} · ¡Te corresponde beneficio de fidelidad!`
+                : `Corte ${nextVisitNum} de 5 para tu beneficio frecuente`;
+              vipNote.classList.remove('hidden');
+            } else if (isAutoConfirmed) {
+              eye.textContent = 'Turno confirmado';
+              pill.className = 'inline-flex items-center px-3 py-1 rounded-full border text-xs font-semibold tint-success';
+              pill.textContent = 'Confirmado automáticamente';
+              vipNote.classList.add('hidden');
+            } else {
+              eye.textContent = 'Turno registrado';
+              pill.className = 'inline-flex items-center px-3 py-1 rounded-full border text-xs font-medium tint-warning';
+              pill.textContent = 'Pendiente de confirmar por J R';
+              vipNote.textContent = 'Al ser cliente nuevo, J R confirmará tu turno pronto.';
+              vipNote.classList.remove('hidden');
+            }
+
+            document.getElementById('ticket-service').textContent = `${apt.serviceName} (${apt.duration} min)`;
+            document.getElementById('ticket-datetime').textContent = `${formatDayLabel(apt.date, TODAY_STR)} · ${formatTime12h(apt.time)}`;
+            document.getElementById('ticket-client').textContent = `${apt.clientName} · ${apt.phone}`;
+            document.getElementById('ticket-price').textContent = formatCOP(apt.price);
+            const noteRow = document.getElementById('ticket-note-row');
+            if (apt.note) {
+              noteRow.classList.remove('hidden');
+              document.getElementById('ticket-note').textContent = apt.note;
+            } else {
+              noteRow.classList.add('hidden');
+            }
+            return;
+          }
+          ui.clientStep = 1;
+        }
+
+        stepper.classList.remove('hidden');
+        stage.classList.remove('hidden');
+        sticky.classList.remove('hidden');
+        ticket.classList.add('hidden');
+
+        const stepDefs = [
+          { n: 1, label: ui.clientStep > 1 && activeSrv ? `✓ ${activeSrv.name.split(' ')[0]} · ${formatCOP(activeSrv.price)}` : '1. Servicio' },
+          { n: 2, label: ui.clientStep > 2 && ui.clientTime ? `✓ ${formatDayShort(ui.clientDate, TODAY_STR)} ${formatTime12h(ui.clientTime)}` : '2. Día y hora' },
+          { n: 3, label: '3. Confirmar' }
+        ];
+        stepper.innerHTML = stepDefs.map(s => {
+          const isCurr = ui.clientStep === s.n;
+          const isDone = ui.clientStep > s.n;
+          const cls = isCurr
+            ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent font-semibold'
+            : isDone
+              ? 'tint-primary text-[var(--foreground)] font-medium cursor-pointer'
+              : 'bg-transparent text-[var(--muted-foreground)] border-[var(--border)] font-medium';
+          return `<button type="button" data-go-step="${s.n}" ${!isDone && !isCurr ? 'disabled' : ''} class="focus-ring transition-ui shrink-0 px-3 py-1.5 rounded-full border text-xs whitespace-nowrap tabular-nums ${cls}">${escapeHtml(s.label)}</button>`;
+        }).join('');
+
+        document.getElementById('step-panel-1').classList.toggle('hidden', ui.clientStep !== 1);
+        document.getElementById('step-panel-2').classList.toggle('hidden', ui.clientStep !== 2);
+        document.getElementById('step-panel-3').classList.toggle('hidden', ui.clientStep !== 3);
+
+        // Panel 1
+        if (ui.clientStep === 1) {
+          const cats = [
+            { id: 'all', label: 'Todos' },
+            { id: 'cortes', label: 'Cortes' },
+            { id: 'barba', label: 'Barba' },
+            { id: 'combos', label: 'Combos' }
+          ];
+          document.getElementById('service-cat-filters').innerHTML = cats.map(c => {
+            const active = ui.serviceCatFilter === c.id;
+            return `<button type="button" data-srv-cat="${c.id}" class="focus-ring btn-press shrink-0 px-2.5 sm:px-3 py-1 rounded-full border text-xs font-medium whitespace-nowrap ${active ? 'tint-primary text-[var(--foreground)] font-semibold' : 'border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}">${c.label}</button>`;
+          }).join('');
+
+          const list = state.services.filter(s => s.active && (ui.serviceCatFilter === 'all' || (s.category || 'cortes') === ui.serviceCatFilter));
+          const menuEl = document.getElementById('client-services-menu');
+          if (list.length === 0) {
+            menuEl.innerHTML = '<p class="py-6 text-center text-xs text-[var(--muted-foreground)]">No hay servicios en esta categoría.</p>';
+          } else {
+            menuEl.innerHTML = list.map(srv => {
+              const sel = activeSrv && activeSrv.id === srv.id;
+              return `<button type="button" data-pick-service="${escapeHtml(srv.id)}" class="focus-ring transition-ui w-full text-left py-3.5 px-3 flex items-start justify-between gap-3 ${sel ? 'tint-primary' : 'hover:bg-[var(--content)]'}">
+                <div class="flex items-start gap-3 min-w-0">
+                  <span class="mt-0.5 w-4 h-4 rounded-full border-2 shrink-0 flex items-center justify-center" style="border-color:${sel ? 'var(--primary)' : 'var(--border)'};">
+                    ${sel ? '<span class="w-2 h-2 rounded-full" style="background-color:var(--primary);"></span>' : ''}
+                  </span>
+                  <div class="min-w-0 space-y-0.5">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="text-sm font-semibold text-[var(--foreground)]">${escapeHtml(srv.name)}</span>
+                      ${srv.popular ? '<span class="text-xs px-2 py-0.5 rounded-full border tint-primary text-[var(--foreground)]">Más pedido</span>' : ''}
+                    </div>
+                    <p class="text-xs text-[var(--muted-foreground)] leading-snug">${escapeHtml(srv.desc || 'Corte y cuidado de barbería.')}</p>
+                    <p class="text-xs text-[var(--muted-foreground)] tabular-nums">${srv.duration} min</p>
+                  </div>
+                </div>
+                <span class="text-sm font-bold text-[var(--foreground)] tabular-nums shrink-0 pt-0.5">${formatCOP(srv.price)}</span>
+              </button>`;
+            }).join('');
+          }
+
+          document.getElementById('sticky-cta-top').textContent = activeSrv ? activeSrv.name : 'Sin servicio';
+          document.getElementById('sticky-cta-bottom').textContent = activeSrv ? `${activeSrv.duration} min · ${formatCOP(activeSrv.price)}` : 'Activa un servicio';
+          const btn = document.getElementById('btn-sticky-next');
+          btn.textContent = 'Elegir hora →';
+          btn.disabled = !activeSrv;
+        }
+
+        // Panel 2
+        if (ui.clientStep === 2) {
+          const dur = activeSrv ? activeSrv.duration : 30;
+          const maxDays = (vipCli && vipCli.vip) ? 10 : 7;
+          const isWeekday = (() => { const d = parseLocalDate(ui.clientDate).getDay(); return d >= 1 && d <= 5; })();
+          document.getElementById('step2-schedule-hint').textContent = (state.mode === 'clases' && isWeekday)
+            ? 'Entre semana J R estudia en la mañana y atiende en la tarde.'
+            : (state.mode === 'vacaciones' ? 'Modo vacaciones: jornada completa disponible.' : 'Jornada ampliada de fin de semana.');
+
+          const vipStrip = document.getElementById('step2-vip-strip');
+          if (vipCli && vipCli.vip) {
+            vipStrip.innerHTML = `<span class="font-semibold text-[var(--foreground)]">★ ${escapeHtml(vipCli.name)} (${escapeHtml(vipCli.vipId)}) · 10 días habilitados</span>
+              <button type="button" id="btn-step2-vip-clear" class="focus-ring text-[var(--muted-foreground)] underline">Salir</button>`;
+            document.getElementById('step2-vip-inline').classList.add('hidden');
+          } else {
+            vipStrip.innerHTML = `<span class="text-[var(--muted-foreground)]">¿Cliente frecuente? Desbloquea 10 días y confirmación automática.</span>
+              <button type="button" id="btn-step2-vip-toggle" class="focus-ring font-semibold text-[var(--link)] underline">Tengo ID</button>`;
+            document.getElementById('step2-vip-inline').classList.toggle('hidden', !ui.showStep2VipBox);
+          }
+
+          let dayHtml = '';
+          for (let i = 0; i < maxDays; i++) {
+            const dStr = addDays(TODAY_STR, i);
+            const dObj = parseLocalDate(dStr);
+            const count = getAvailableSlots(dStr, dur).length;
+            const sel = ui.clientDate === dStr;
+            const dotColor = count === 0 ? 'var(--error)' : count <= 3 ? 'var(--warning)' : 'var(--success)';
+            dayHtml += `<button type="button" data-pick-day="${dStr}" role="radio" aria-checked="${sel}" class="focus-ring btn-press transition-ui shrink-0 min-w-[68px] py-2.5 px-2 rounded-2xl border text-center flex flex-col items-center gap-0.5 ${sel ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent' : 'bg-[var(--content)] text-[var(--foreground)] border-[var(--border)] hover:bg-[var(--secondary)]'}">
+              <span class="text-xs opacity-85">${formatDayShort(dStr, TODAY_STR)}</span>
+              <span class="text-base font-bold tabular-nums leading-tight">${dObj.getDate()}</span>
+              <span class="flex items-center gap-1 text-xs tabular-nums ${sel ? 'opacity-90' : 'text-[var(--muted-foreground)]'}">
+                <span class="w-1.5 h-1.5 rounded-full" style="background-color:${sel ? 'currentColor' : dotColor};"></span>
+                ${count}
+              </span>
+            </button>`;
+          }
+          document.getElementById('client-days-strip').innerHTML = dayHtml;
+
+          const slots = getAvailableSlots(ui.clientDate, dur);
+          if (ui.clientTime && !slots.includes(ui.clientTime)) ui.clientTime = '';
+
+          const slotsWrap = document.getElementById('client-slots-container');
+          if (slots.length === 0) {
+            const blk = state.blocks.find(b => b.date === ui.clientDate && b.fullDay);
+            slotsWrap.innerHTML = `<p class="text-xs text-center text-[var(--muted-foreground)] py-6">${blk ? `Cerrado este día (${escapeHtml(blk.reason)}). Elige otro día arriba.` : 'Sin cupos libres para este servicio. Prueba otro día.'}</p>`;
+          } else {
+            const morning = slots.filter(t => toMinutes(t) < 720);
+            const afternoon = slots.filter(t => toMinutes(t) >= 720);
+            const renderGroup = (title, list) => {
+              if (list.length === 0) return '';
+              return `<div class="space-y-2">
+                <p class="text-xs font-semibold text-[var(--muted-foreground)]">${title}</p>
+                <div class="grid grid-cols-3 sm:grid-cols-4 gap-2">
+                  ${list.map(t => {
+                    const sel = ui.clientTime === t;
+                    return `<button type="button" data-pick-time="${t}" class="focus-ring btn-press transition-ui py-2.5 px-2 rounded-xl border text-xs font-semibold tabular-nums ${sel ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent' : 'bg-[var(--content)] text-[var(--foreground)] border-[var(--border)] hover:bg-[var(--secondary)]'}">${formatTime12h(t)}</button>`;
+                  }).join('')}
+                </div>
+              </div>`;
+            };
+            slotsWrap.innerHTML = renderGroup('Mañana', morning) + renderGroup('Tarde y noche', afternoon);
+          }
+
+          document.getElementById('sticky-cta-top').textContent = ui.clientTime
+            ? `${formatDayLabel(ui.clientDate, TODAY_STR)} · ${formatTime12h(ui.clientTime)}`
+            : 'Elige una hora libre';
+          document.getElementById('sticky-cta-bottom').textContent = activeSrv ? `${activeSrv.name} · ${formatCOP(activeSrv.price)}` : '';
+          const btn = document.getElementById('btn-sticky-next');
+          btn.textContent = 'Continuar →';
+          btn.disabled = false;
+        }
+
+        // Panel 3
+        if (ui.clientStep === 3) {
+          document.getElementById('step3-summary-line').innerHTML = `
+            <div class="min-w-0">
+              <p class="font-semibold text-[var(--foreground)] truncate">${escapeHtml(activeSrv ? activeSrv.name : '')}</p>
+              <p class="text-[var(--muted-foreground)] tabular-nums">${formatDayLabel(ui.clientDate, TODAY_STR)} · ${formatTime12h(ui.clientTime)}</p>
+            </div>
+            <span class="font-bold text-sm text-[var(--foreground)] tabular-nums shrink-0">${formatCOP(activeSrv ? activeSrv.price : 0)}</span>
+          `;
+
+          const lookupBox = document.getElementById('step3-vip-lookup');
+          const vipBanner = document.getElementById('step3-vip-banner');
+          if (vipCli && vipCli.vip) {
+            lookupBox.classList.add('hidden');
+            vipBanner.classList.remove('hidden');
+            const nextV = vipCli.visits + 1;
+            document.getElementById('step3-vip-banner-title').textContent = `★ Cliente frecuente · ${vipCli.name} (${vipCli.vipId})`;
+            document.getElementById('step3-vip-banner-sub').textContent = `Confirmación automática · Corte ${nextV} de 5`;
+            document.getElementById('step3-policy-text').textContent = 'Por ser frecuente tu turno queda confirmado al instante.';
+          } else {
+            lookupBox.classList.remove('hidden');
+            vipBanner.classList.add('hidden');
+            document.getElementById('step3-policy-text').textContent = state.rules.requireApprovalForNew
+              ? 'Pagas en el local. Al ser cliente nuevo, J R confirmará tu turno pronto.'
+              : 'Pagas en la barbería al terminar. Sin esperar respuesta en WhatsApp.';
+          }
+
+          document.getElementById('style-chips-wrap').innerHTML = STYLE_CHIPS.map(chip => {
+            const on = ui.selectedChips.includes(chip);
+            return `<button type="button" data-toggle-chip="${escapeHtml(chip)}" class="focus-ring btn-press transition-ui px-3 py-1.5 rounded-full border text-xs font-medium ${on ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent' : 'bg-[var(--content)] text-[var(--foreground)] border-[var(--border)] hover:bg-[var(--secondary)]'}">${escapeHtml(chip)}</button>`;
+          }).join('');
+
+          document.getElementById('sticky-cta-top').textContent = 'Total en el local';
+          document.getElementById('sticky-cta-bottom').textContent = `${formatCOP(activeSrv ? activeSrv.price : 0)} · ${activeSrv ? activeSrv.duration : 0} min`;
+          const btn = document.getElementById('btn-sticky-next');
+          btn.textContent = (vipCli && vipCli.vip) ? 'Confirmar turno VIP' : 'Confirmar mi turno';
+          btn.disabled = false;
+        }
+      }
+
+      /* ===========================================
+         RENDER: VISTA 2 — AGENDA J R
+         =========================================== */
+      function renderBarberView() {
+        const bClases = document.getElementById('btn-mode-clases');
+        const bVac = document.getElementById('btn-mode-vacaciones');
+        if (state.mode === 'clases') {
+          bClases.className = 'focus-ring btn-press transition-ui flex-1 py-2 px-3 rounded-lg text-xs font-semibold whitespace-nowrap bg-[var(--primary)] text-[var(--primary-foreground)]';
+          bVac.className = 'focus-ring btn-press transition-ui flex-1 py-2 px-3 rounded-lg text-xs font-medium whitespace-nowrap text-[var(--muted-foreground)] hover:text-[var(--foreground)]';
+        } else {
+          bVac.className = 'focus-ring btn-press transition-ui flex-1 py-2 px-3 rounded-lg text-xs font-semibold whitespace-nowrap bg-[var(--primary)] text-[var(--primary-foreground)]';
+          bClases.className = 'focus-ring btn-press transition-ui flex-1 py-2 px-3 rounded-lg text-xs font-medium whitespace-nowrap text-[var(--muted-foreground)] hover:text-[var(--foreground)]';
+        }
+
+        const todayApts = state.appointments.filter(a => a.date === TODAY_STR).sort((a, b) => a.time.localeCompare(b.time));
+        const activeToday = todayApts.filter(a => a.status !== 'cancelada' && a.status !== 'no_llego');
+        const doneToday = todayApts.filter(a => a.status === 'atendida');
+        const pendingToday = todayApts.filter(a => a.status === 'pendiente');
+        const nextApt = todayApts.find(a => a.status === 'pendiente' || a.status === 'confirmada');
+
+        const cobrado = doneToday.reduce((s, a) => s + Number(a.price || 0), 0);
+        const totalEst = activeToday.reduce((s, a) => s + Number(a.price || 0), 0);
+        const pct = activeToday.length > 0 ? Math.round((doneToday.length / activeToday.length) * 100) : 0;
+
+        const spot = document.getElementById('barber-spotlight-card');
+        if (nextApt) {
+          const isPending = nextApt.status === 'pendiente';
+          spot.innerHTML = `<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div class="space-y-1 min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">Próximo en silla</span>
+                <span class="text-xs px-2 py-0.5 rounded-full border font-medium ${isPending ? 'tint-warning' : 'tint-primary text-[var(--foreground)]'}">${isPending ? 'Por confirmar' : 'Confirmada'}</span>
+                ${nextApt.vipId ? `<span class="text-xs px-2 py-0.5 rounded-full border tint-success font-medium">★ ${escapeHtml(nextApt.vipId)}</span>` : ''}
+              </div>
+              <div class="flex flex-wrap items-baseline gap-2.5">
+                <span class="font-display text-2xl sm:text-3xl font-bold text-[var(--foreground)] tabular-nums">${formatTime12h(nextApt.time)}</span>
+                <span class="text-base font-semibold text-[var(--foreground)] truncate">${escapeHtml(nextApt.clientName)}</span>
+              </div>
+              <p class="text-xs text-[var(--muted-foreground)] tabular-nums">${escapeHtml(nextApt.serviceName)} · ${nextApt.duration} min · ${formatCOP(nextApt.price)}${nextApt.note ? ' · ' + escapeHtml(nextApt.note) : ''}</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <button type="button" data-apt-act="${isPending ? 'confirmada' : 'atendida'}" data-apt-id="${escapeHtml(nextApt.id)}" class="focus-ring btn-press px-4 py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold">${isPending ? 'Confirmar cita' : 'Marcar atendido'}</button>
+              <button type="button" data-apt-act="no_llego" data-apt-id="${escapeHtml(nextApt.id)}" class="focus-ring btn-press px-3 py-2.5 rounded-xl border border-[var(--border)] text-xs font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)]">No llegó</button>
+              <button type="button" data-apt-act="cancelada" data-apt-id="${escapeHtml(nextApt.id)}" class="focus-ring btn-press px-3 py-2.5 rounded-xl border tint-error text-xs font-medium">Cancelar</button>
+            </div>
+          </div>`;
+        } else {
+          spot.innerHTML = `<div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-full tint-success border flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 7"/></svg>
+            </span>
+            <div>
+              <p class="font-display text-lg font-bold text-[var(--foreground)]">¡Jornada al día!</p>
+              <p class="text-xs text-[var(--muted-foreground)]">No quedan citas pendientes por atender hoy.</p>
+            </div>
+          </div>`;
+        }
+
+        document.getElementById('cash-progress-text').textContent = `Atendidos ${doneToday.length} de ${activeToday.length}`;
+        document.getElementById('cash-pending-text').textContent = pendingToday.length > 0 ? `${pendingToday.length} por confirmar` : '';
+        document.getElementById('cash-money-text').textContent = `Cobrado ${formatCOP(cobrado)} de ${formatCOP(totalEst)}`;
+        document.getElementById('cash-progress-bar').style.width = `${pct}%`;
+
+        document.querySelectorAll('.barber-tab-btn').forEach(btn => {
+          const active = btn.dataset.btab === ui.barberTab;
+          btn.className = `barber-tab-btn focus-ring btn-press transition-ui px-3 py-2 rounded-xl text-xs font-semibold border whitespace-nowrap ${active ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent' : 'bg-[var(--card)] text-[var(--foreground)] border-[var(--border)] hover:bg-[var(--secondary)]'}`;
+        });
+
+        document.getElementById('bpanel-agenda').classList.toggle('hidden', ui.barberTab !== 'agenda');
+        document.getElementById('bpanel-clientes').classList.toggle('hidden', ui.barberTab !== 'clientes');
+        document.getElementById('bpanel-config').classList.toggle('hidden', ui.barberTab !== 'config');
+        document.getElementById('bpanel-notas').classList.toggle('hidden', ui.barberTab !== 'notas');
+
+        if (ui.barberTab === 'agenda') renderAgendaTimeline();
+        if (ui.barberTab === 'clientes') renderClientsTab();
+        if (ui.barberTab === 'config') renderConfigTab();
+        if (ui.barberTab === 'notas') renderNotesTab();
+      }
+
+      function renderAgendaTimeline() {
+        document.getElementById('switch-free-slots').setAttribute('data-on', ui.showFreeSlots ? 'true' : 'false');
+
+        let daysHtml = '';
+        for (let i = 0; i < 7; i++) {
+          const dStr = addDays(TODAY_STR, i);
+          const count = state.appointments.filter(a => a.date === dStr && a.status !== 'cancelada' && a.status !== 'no_llego').length;
+          const active = ui.agendaDate === dStr;
+          daysHtml += `<button type="button" data-agenda-day="${dStr}" class="focus-ring btn-press shrink-0 px-3 py-1.5 rounded-full border text-xs whitespace-nowrap tabular-nums ${active ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent font-semibold' : 'bg-[var(--content)] text-[var(--foreground)] border-[var(--border)]'}">${formatDayLabel(dStr, TODAY_STR)} (${count})</button>`;
+        }
+        document.getElementById('agenda-days-strip').innerHTML = daysHtml;
+
+        const dateStr = ui.agendaDate;
+        const rows = [];
+        state.appointments.filter(a => a.date === dateStr).forEach(a => rows.push({ kind: 'apt', sortMin: toMinutes(a.time), data: a }));
+        state.blocks.filter(b => b.date === dateStr).forEach(b => rows.push({ kind: 'blk', sortMin: b.fullDay ? 0 : toMinutes(b.start), data: b }));
+        if (ui.showFreeSlots) {
+          getAvailableSlots(dateStr, 30).forEach(t => rows.push({ kind: 'free', sortMin: toMinutes(t), time: t }));
+        }
+
+        rows.sort((x, y) => x.sortMin !== y.sortMin ? x.sortMin - y.sortMin : ({ blk: 0, apt: 1, free: 2 }[x.kind] - { blk: 0, apt: 1, free: 2 }[y.kind]));
+
+        const tl = document.getElementById('agenda-timeline');
+        if (rows.length === 0) {
+          tl.innerHTML = '<p class="text-xs text-center text-[var(--muted-foreground)] py-8">Sin turnos ni espacios libres configurados para este día.</p>';
+          return;
+        }
+
+        tl.innerHTML = rows.map(row => {
+          if (row.kind === 'free') {
+            return `<div class="relative flex items-center gap-3 sm:gap-4 py-1.5">
+              <span class="w-[66px] sm:w-[76px] text-right text-xs text-[var(--muted-foreground)] tabular-nums shrink-0">${formatTime12h(row.time)}</span>
+              <span class="w-2.5 h-2.5 rounded-full border border-[var(--border)] bg-[var(--card)] shrink-0 z-10"></span>
+              <div class="flex-1 min-w-0 rounded-xl border border-dashed divider-line px-3 py-2 flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs text-[var(--muted-foreground)]">Espacio libre</span>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" data-quick-walkin="${row.time}" class="focus-ring btn-press px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:bg-[var(--secondary)] text-xs font-medium text-[var(--foreground)]">+ En silla</button>
+                  <button type="button" data-quick-block="${row.time}" class="focus-ring btn-press px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:bg-[var(--secondary)] text-xs font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)]">Bloquear</button>
+                </div>
+              </div>
+            </div>`;
+          }
+
+          if (row.kind === 'blk') {
+            const b = row.data;
+            return `<div class="relative flex items-start gap-3 sm:gap-4 py-1">
+              <span class="w-[66px] sm:w-[76px] pt-2.5 text-right text-xs text-[var(--muted-foreground)] tabular-nums shrink-0">${b.fullDay ? 'Todo el día' : formatTime12h(b.start)}</span>
+              <span class="mt-3.5 w-2.5 h-2.5 rounded-full shrink-0 z-10" style="background-color: var(--muted-foreground);"></span>
+              <div class="flex-1 min-w-0 rounded-xl border border-dashed border-[var(--border)] bg-[var(--content)] px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <p class="text-xs font-semibold text-[var(--foreground)]">${escapeHtml(b.reason)}</p>
+                  <p class="text-xs text-[var(--muted-foreground)] tabular-nums">Bloqueo · ${b.fullDay ? 'Cerrado todo el día' : `${formatTime12h(b.start)} – ${formatTime12h(b.end)}`}</p>
+                </div>
+                <button type="button" data-del-block="${escapeHtml(b.id)}" class="focus-ring btn-press px-2.5 py-1 rounded-lg border border-[var(--border)] text-xs font-medium text-[var(--foreground)] hover:bg-[var(--secondary)]">Liberar</button>
+              </div>
+            </div>`;
+          }
+
+          const a = row.data;
+          const isHigh = ui.highlightedAptId === a.id;
+          const dotColor = a.status === 'atendida' ? 'var(--success)' : a.status === 'pendiente' ? 'var(--warning)' : a.status === 'confirmada' ? 'var(--primary)' : 'var(--error)';
+          const statusLabel = { pendiente: 'Pendiente', confirmada: 'Confirmada', atendida: 'Atendida', cancelada: 'Cancelada', no_llego: 'No llegó' }[a.status] || a.status;
+          const statusCls = a.status === 'atendida' ? 'tint-success' : a.status === 'pendiente' ? 'tint-warning' : a.status === 'confirmada' ? 'tint-primary text-[var(--foreground)]' : 'tint-error';
+
+          let acts = '';
+          if (a.status === 'pendiente') {
+            acts = `<button type="button" data-apt-act="confirmada" data-apt-id="${escapeHtml(a.id)}" class="focus-ring btn-press px-2.5 py-1 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold">Confirmar</button>
+                    <button type="button" data-apt-act="atendida" data-apt-id="${escapeHtml(a.id)}" class="focus-ring btn-press px-2.5 py-1 rounded-lg border tint-success text-xs font-semibold">Atendida</button>
+                    <button type="button" data-apt-act="no_llego" data-apt-id="${escapeHtml(a.id)}" class="focus-ring btn-press px-2.5 py-1 rounded-lg border border-[var(--border)] text-xs text-[var(--muted-foreground)]">No llegó</button>
+                    <button type="button" data-apt-act="cancelada" data-apt-id="${escapeHtml(a.id)}" class="focus-ring btn-press px-2.5 py-1 rounded-lg border tint-error text-xs font-medium">Cancelar</button>
+                    ${!a.vipId && a.phone ? `<button type="button" data-apt-block-phone="${escapeHtml(a.id)}" class="focus-ring btn-press px-2.5 py-1 rounded-lg border tint-error text-xs font-medium">Bloquear tel</button>` : ''}`;
+          } else if (a.status === 'confirmada') {
+            acts = `<button type="button" data-apt-act="atendida" data-apt-id="${escapeHtml(a.id)}" class="focus-ring btn-press px-2.5 py-1 rounded-lg border tint-success text-xs font-semibold">Atendida</button>
+                    <button type="button" data-apt-act="no_llego" data-apt-id="${escapeHtml(a.id)}" class="focus-ring btn-press px-2.5 py-1 rounded-lg border border-[var(--border)] text-xs text-[var(--muted-foreground)]">No llegó</button>
+                    <button type="button" data-apt-act="cancelada" data-apt-id="${escapeHtml(a.id)}" class="focus-ring btn-press px-2.5 py-1 rounded-lg border tint-error text-xs font-medium">Cancelar</button>`;
+          } else if (a.status === 'atendida') {
+            acts = `<button type="button" data-apt-act="confirmada" data-apt-id="${escapeHtml(a.id)}" class="focus-ring btn-press px-2.5 py-1 rounded-lg border border-[var(--border)] text-xs text-[var(--muted-foreground)]">Reabrir</button>`;
+          } else {
+            acts = `<button type="button" data-apt-act="pendiente" data-apt-id="${escapeHtml(a.id)}" class="focus-ring btn-press px-2.5 py-1 rounded-lg border border-[var(--border)] text-xs font-medium text-[var(--foreground)]">Restaurar</button>`;
+          }
+
+          return `<div data-timeline-apt="${escapeHtml(a.id)}" class="relative flex items-start gap-3 sm:gap-4 py-1">
+            <span class="w-[66px] sm:w-[76px] pt-3 text-right text-xs font-semibold text-[var(--foreground)] tabular-nums shrink-0">${formatTime12h(a.time)}</span>
+            <span class="mt-4 w-2.5 h-2.5 rounded-full shrink-0 z-10" style="background-color:${dotColor};"></span>
+            <article class="flex-1 min-w-0 rounded-xl border px-3.5 py-3 space-y-2 ${isHigh ? 'tint-primary' : 'bg-[var(--content)] border-[var(--border)]'}">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-1.5 min-w-0">
+                  <span class="text-sm font-semibold text-[var(--foreground)]">${escapeHtml(a.clientName)}</span>
+                  <span class="text-xs text-[var(--muted-foreground)] tabular-nums">${escapeHtml(a.code)}</span>
+                  <span class="text-xs px-2 py-0.5 rounded-full border font-medium ${statusCls}">${statusLabel}</span>
+                  ${a.vipId ? `<span class="text-xs px-2 py-0.5 rounded-full border tint-primary text-[var(--foreground)] font-semibold">★ ${escapeHtml(a.vipId)}</span>` : `<span class="text-xs px-2 py-0.5 rounded-full border tint-neutral">${a.source === 'walkin' ? 'En silla' : 'Web'}</span>`}
+                </div>
+                <span class="text-xs font-bold text-[var(--foreground)] tabular-nums">${formatCOP(a.price)}</span>
+              </div>
+              <p class="text-xs text-[var(--muted-foreground)] tabular-nums">${escapeHtml(a.serviceName)} · ${a.duration} min${a.note ? ' · ' + escapeHtml(a.note) : ''}</p>
+              <div class="flex flex-wrap gap-1.5 pt-0.5">${acts}</div>
+            </article>
+          </div>`;
+        }).join('');
+      }
+
+      function renderClientsTab() {
+        document.querySelectorAll('[data-rule-toggle]').forEach(btn => {
+          const key = btn.dataset.ruleToggle;
+          btn.setAttribute('data-on', state.rules[key] ? 'true' : 'false');
+        });
+
+        const pills = [
+          { id: 'all', label: `Todos (${state.clients.length})` },
+          { id: 'vip', label: `Frecuentes (${state.clients.filter(c => c.vip && !c.blocked).length})` },
+          { id: 'blocked', label: `Bloqueados (${state.clients.filter(c => c.blocked).length})` }
+        ];
+        document.getElementById('clients-filter-pills').innerHTML = pills.map(p => {
+          const active = ui.clientsFilter === p.id;
+          return `<button type="button" data-cli-filter="${p.id}" class="focus-ring btn-press shrink-0 px-3 py-1 rounded-full border text-xs font-medium whitespace-nowrap tabular-nums ${active ? 'tint-primary text-[var(--foreground)] font-semibold' : 'border-[var(--border)] text-[var(--muted-foreground)]'}">${p.label}</button>`;
+        }).join('');
+
+        let list = [...state.clients];
+        if (ui.clientsFilter === 'vip') list = list.filter(c => c.vip && !c.blocked);
+        if (ui.clientsFilter === 'blocked') list = list.filter(c => c.blocked);
+
+        const el = document.getElementById('clients-directory-list');
+        if (list.length === 0) {
+          el.innerHTML = '<p class="py-5 text-center text-xs text-[var(--muted-foreground)]">No hay clientes en este filtro.</p>';
+          return;
+        }
+
+        el.innerHTML = list.map(c => {
+          const loyaltyPct = Math.min(100, ((c.visits % 5) / 5) * 100);
+          return `<div class="py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div class="min-w-0 space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-sm font-semibold text-[var(--foreground)]">${escapeHtml(c.name)}</span>
+                ${c.vip && !c.blocked ? `<span class="text-xs px-2 py-0.5 rounded-full border tint-primary text-[var(--foreground)] font-semibold">★ ${escapeHtml(c.vipId)}</span>` : ''}
+                ${c.blocked ? '<span class="text-xs px-2 py-0.5 rounded-full border tint-error font-semibold">Bloqueado</span>' : ''}
+              </div>
+              <p class="text-xs text-[var(--muted-foreground)] tabular-nums">${escapeHtml(c.phone)} · ${c.visits} cortes · ${c.noShows} faltas${c.favoriteStyle ? ' · ' + escapeHtml(c.favoriteStyle) : ''}</p>
+              ${c.blocked && c.blockReason ? `<p class="text-xs text-[var(--error)]">${escapeHtml(c.blockReason)}</p>` : ''}
+              ${!c.blocked ? `<div class="flex items-center gap-2 pt-0.5">
+                <div class="w-24 h-1.5 rounded-full overflow-hidden" style="background-color: color-mix(in srgb, var(--border) 70%, transparent);">
+                  <div class="h-full rounded-full" style="width:${loyaltyPct}%; background-color: var(--primary);"></div>
+                </div>
+                <span class="text-xs text-[var(--muted-foreground)] tabular-nums">${c.visits % 5}/5 fidelidad</span>
+              </div>` : ''}
+            </div>
+
+            <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+              ${!c.blocked ? `<button type="button" data-cli-vip="${escapeHtml(c.id)}" class="focus-ring btn-press px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:bg-[var(--secondary)] text-xs font-medium text-[var(--foreground)]">${c.vip ? 'Quitar VIP' : 'Hacer VIP'}</button>` : ''}
+              <button type="button" data-cli-block="${escapeHtml(c.id)}" class="focus-ring btn-press px-2.5 py-1.5 rounded-lg border ${c.blocked ? 'tint-success' : 'tint-error'} text-xs font-semibold">${c.blocked ? 'Desbloquear' : 'Bloquear'}</button>
+            </div>
+          </div>`;
+        }).join('');
+      }
+
+      function renderConfigTab() {
+        document.getElementById('config-services-list').innerHTML = state.services.map(srv => `
+          <div class="py-3 flex items-center justify-between gap-3 ${srv.active ? '' : 'opacity-55'}">
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-sm font-semibold text-[var(--foreground)]">${escapeHtml(srv.name)}</span>
+                ${srv.popular ? '<span class="text-xs px-2 py-0.5 rounded-full border tint-primary text-[var(--foreground)]">Más pedido</span>' : ''}
+              </div>
+              <p class="text-xs text-[var(--muted-foreground)] tabular-nums">${srv.duration} min · <strong class="text-[var(--foreground)]">${formatCOP(srv.price)}</strong></p>
+            </div>
+            <div class="flex items-center gap-2.5 shrink-0">
+              <button type="button" data-toggle-srv="${escapeHtml(srv.id)}" aria-label="Activar o desactivar ${escapeHtml(srv.name)}" class="focus-ring switch-track" data-on="${srv.active ? 'true' : 'false'}"><span class="switch-thumb"></span></button>
+              <button type="button" data-edit-srv="${escapeHtml(srv.id)}" class="focus-ring btn-press px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:bg-[var(--secondary)] text-xs font-medium text-[var(--foreground)]">Editar</button>
+            </div>
+          </div>
+        `).join('');
+
+        const cClases = document.getElementById('cfg-sched-clases');
+        const cVac = document.getElementById('cfg-sched-vacaciones');
+        cClases.className = `focus-ring px-3 py-1.5 rounded-lg text-xs font-semibold ${ui.configSchedMode === 'clases' ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'text-[var(--muted-foreground)]'}`;
+        cVac.className = `focus-ring px-3 py-1.5 rounded-lg text-xs font-semibold ${ui.configSchedMode === 'vacaciones' ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'text-[var(--muted-foreground)]'}`;
+
+        const ordered = [1, 2, 3, 4, 5, 6, 0];
+        document.getElementById('config-schedules-list').innerHTML = ordered.map(dow => {
+          const d = state.schedules[ui.configSchedMode][dow];
+          const text = d.enabled
+            ? `${formatTime12h(d.start)} – ${formatTime12h(d.end)}${d.lunchEnabled ? ` · Almuerzo ${formatTime12h(d.lunchStart)}–${formatTime12h(d.lunchEnd)}` : ''}`
+            : 'Cerrado';
+          return `<div class="py-2.5 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <span class="text-sm font-medium text-[var(--foreground)]">${DAY_NAMES_FULL[dow]}</span>
+              <p class="text-xs text-[var(--muted-foreground)] tabular-nums">${text}</p>
+            </div>
+            <button type="button" data-edit-sched="${dow}" class="focus-ring btn-press px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:bg-[var(--secondary)] text-xs font-medium text-[var(--foreground)] shrink-0">Editar</button>
+          </div>`;
+        }).join('');
+
+        const bList = document.getElementById('config-blocks-list');
+        if (state.blocks.length === 0) {
+          bList.innerHTML = '<p class="py-3 text-xs text-[var(--muted-foreground)]">No hay bloqueos manuales activos.</p>';
+        } else {
+          const sorted = [...state.blocks].sort((a, b) => a.date.localeCompare(b.date));
+          bList.innerHTML = sorted.map(b => `
+            <div class="py-2.5 flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <p class="text-sm font-medium text-[var(--foreground)]">${escapeHtml(b.reason)}</p>
+                <p class="text-xs text-[var(--muted-foreground)] tabular-nums">${formatFullDateLabel(b.date, TODAY_STR)} · ${b.fullDay ? 'Todo el día' : `${formatTime12h(b.start)} – ${formatTime12h(b.end)}`}</p>
+              </div>
+              <button type="button" data-del-block="${escapeHtml(b.id)}" class="focus-ring btn-press px-3 py-1.5 rounded-lg border tint-error text-xs font-medium shrink-0">Eliminar</button>
+            </div>
+          `).join('');
+        }
+      }
+
+      function renderNotesTab() {
+        document.getElementById('notes-checklist').innerHTML = state.checklist.map(c => `
+          <label class="py-2.5 flex items-start gap-3 cursor-pointer">
+            <input type="checkbox" data-chk-id="${escapeHtml(c.id)}" ${c.done ? 'checked' : ''} class="accent-[var(--primary)] w-4 h-4 rounded mt-0.5 shrink-0" />
+            <span class="text-sm ${c.done ? 'line-through text-[var(--muted-foreground)]' : 'text-[var(--foreground)]'}">${escapeHtml(c.label)}</span>
+          </label>
+        `).join('');
+        const ta = document.getElementById('review-notes');
+        if (ta.value !== state.reviewNotes) ta.value = state.reviewNotes || '';
+      }
+
+      /* ===========================================
+         RENDER: VISTA 3 — MARCA Y QR
+         =========================================== */
+      function renderMarcaView() {
+        const pal = getPalette(state.exportPalette);
+        document.getElementById('logo-options-grid').innerHTML = LOGO_OPTIONS.map(opt => {
+          const active = state.selectedLogo === opt.id;
+          return `<button type="button" data-select-logo="${opt.id}" class="focus-ring btn-press transition-ui text-left p-3.5 rounded-2xl border space-y-2.5 ${active ? 'tint-primary' : 'bg-[var(--content)] border-[var(--border)] hover:bg-[var(--secondary)]'}">
+            <div class="aspect-square max-w-[140px] mx-auto rounded-xl overflow-hidden border border-[var(--border)]">${buildLogoSVG(opt.id, pal)}</div>
+            <div class="space-y-0.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-sm font-semibold text-[var(--foreground)]">${opt.name}</span>
+                ${active ? '<span class="text-xs font-semibold text-[var(--primary)]">Activo</span>' : ''}
+              </div>
+              <p class="text-xs text-[var(--muted-foreground)] leading-snug">${opt.desc}</p>
+            </div>
+          </button>`;
+        }).join('');
+
+        document.getElementById('palette-options').innerHTML = EXPORT_PALETTES.map(p => {
+          const active = state.exportPalette === p.id;
+          return `<button type="button" data-select-palette="${p.id}" class="focus-ring btn-press inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border text-xs font-medium ${active ? 'tint-primary text-[var(--foreground)] font-semibold' : 'bg-[var(--content)] border-[var(--border)] text-[var(--muted-foreground)]'}">
+            <span class="w-4 h-4 rounded-md border-2 shrink-0" style="background:${p.bg};border-color:${p.accent};"></span>
+            ${p.name}
+          </button>`;
+        }).join('');
+
+        document.getElementById('ig-avatar-preview').innerHTML = buildLogoSVG(state.selectedLogo, pal);
+        document.getElementById('poster-logo-preview').innerHTML = buildLogoSVG(state.selectedLogo, pal);
+        document.getElementById('poster-qr-svg').innerHTML = buildDemoQRSVG();
+      }
+
+      /* ===========================================
+         MASTER RENDER & NAV
+         =========================================== */
+      function renderAll() {
+        renderChrome();
+        if (ui.activeView === 'cliente') renderClientView();
+        if (ui.activeView === 'barbero') renderBarberView();
+        if (ui.activeView === 'marca') renderMarcaView();
+      }
+
+      function switchView(view) {
+        ui.activeView = view;
+        renderAll();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      /* ===========================================
+         EXPORT LOGO
+         =========================================== */
+      function downloadBlob(blob, filename) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = filename;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      function exportLogoSVG() {
+        const pal = getPalette(state.exportPalette);
+        downloadBlob(new Blob([buildLogoSVG(state.selectedLogo, pal, 1080)], { type: 'image/svg+xml;charset=utf-8' }), `barber-jr-${state.selectedLogo}.svg`);
+        showToast('SVG vectorial descargado.');
+      }
+
+      function exportLogoPNG() {
+        const pal = getPalette(state.exportPalette);
+        const url = URL.createObjectURL(new Blob([buildLogoSVG(state.selectedLogo, pal, 1080)], { type: 'image/svg+xml;charset=utf-8' }));
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          canvas.width = 1080; canvas.height = 1080;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, 1080, 1080);
+          ctx.drawImage(img, 0, 0, 1080, 1080);
+          URL.revokeObjectURL(url);
+          canvas.toBlob(blob => {
+            if (blob) { downloadBlob(blob, `barber-jr-${state.selectedLogo}-1080.png`); showToast('PNG 1080×1080 descargado.'); }
+          }, 'image/png');
+        };
+        img.onerror = () => { URL.revokeObjectURL(url); showToast('Prueba descargar el SVG.', 'error'); };
+        img.src = url;
+      }
+
+      /* ===========================================
+         LOOKUP
+         =========================================== */
+      function renderLookup(query) {
+        const q = (query || '').trim().toLowerCase();
+        const box = document.getElementById('lookup-results');
+        if (!q) {
+          box.innerHTML = '<p class="text-xs text-[var(--muted-foreground)]">Ejemplo: JR-103 o los dígitos de tu celular.</p>';
+          return;
+        }
+        const digits = q.replace(/\D/g, '');
+        const matches = state.appointments.filter(a =>
+          a.code.toLowerCase() === q ||
+          (digits.length >= 4 && a.phone && a.phone.replace(/\D/g, '').includes(digits)) ||
+          a.clientName.toLowerCase().includes(q)
+        );
+        if (matches.length === 0) {
+          box.innerHTML = '<p class="text-xs text-[var(--muted-foreground)]">No encontramos citas con ese dato.</p>';
+          return;
+        }
+        box.innerHTML = matches.map(a => {
+          const canCancel = a.status === 'pendiente' || a.status === 'confirmada';
+          const lbl = { pendiente: 'Pendiente', confirmada: 'Confirmada', atendida: 'Atendida', cancelada: 'Cancelada', no_llego: 'No llegó' }[a.status] || a.status;
+          const cls = a.status === 'atendida' ? 'tint-success' : a.status === 'pendiente' ? 'tint-warning' : a.status === 'confirmada' ? 'tint-primary text-[var(--foreground)]' : 'tint-error';
+          return `<div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-[var(--foreground)] tabular-nums">${escapeHtml(a.code)}</span>
+              <span class="text-xs px-2 py-0.5 rounded-full border font-medium ${cls}">${lbl}</span>
+            </div>
+            <p class="text-sm font-semibold text-[var(--foreground)]">${escapeHtml(a.clientName)} · ${escapeHtml(a.serviceName)}</p>
+            <p class="text-xs text-[var(--muted-foreground)] tabular-nums">${formatDayLabel(a.date, TODAY_STR)} · ${formatTime12h(a.time)} · ${formatCOP(a.price)}</p>
+            ${canCancel ? `<button type="button" data-lookup-cancel="${escapeHtml(a.id)}" class="focus-ring btn-press mt-1 px-3 py-1 rounded-lg border tint-error text-xs font-semibold">Cancelar esta cita</button>` : ''}
+          </div>`;
+        }).join('');
+      }
+
+      /* ===========================================
+         MODAL OPENERS
+         =========================================== */
+      function openWalkinModal(prefillDate, prefillTime) {
+        const sel = document.getElementById('walkin-service');
+        sel.innerHTML = state.services.filter(s => s.active).map(s => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.name)} (${s.duration} min · ${formatCOP(s.price)})</option>`).join('');
+        const targetDate = prefillDate || ui.agendaDate || TODAY_STR;
+        document.getElementById('walkin-date').value = targetDate;
+        const slots = getAvailableSlots(targetDate, 30);
+        document.getElementById('walkin-time').value = prefillTime || slots[0] || '15:00';
+        document.getElementById('walkin-name').value = '';
+        document.getElementById('walkin-error').classList.add('hidden');
+        openModal('modal-walkin');
+      }
+
+      function syncBlockRangeVis() {
+        document.getElementById('block-time-range').classList.toggle('hidden', document.getElementById('block-fullday').checked);
+      }
+
+      function openBlockModal(prefillDate, prefillTime) {
+        document.getElementById('block-date').value = prefillDate || ui.agendaDate || TODAY_STR;
+        document.getElementById('block-fullday').checked = false;
+        const startT = prefillTime || '15:00';
+        document.getElementById('block-start').value = startT;
+        document.getElementById('block-end').value = fromMinutes(Math.min(toMinutes(startT) + 60, 23 * 60 + 30));
+        document.getElementById('block-reason').value = '';
+        document.getElementById('block-error').classList.add('hidden');
+        syncBlockRangeVis();
+        openModal('modal-block');
+      }
+
+      function openServiceModal(srvId) {
+        const srv = srvId ? state.services.find(s => s.id === srvId) : null;
+        document.getElementById('modal-service-title').textContent = srv ? 'Editar servicio' : 'Nuevo servicio';
+        document.getElementById('srv-edit-id').value = srv ? srv.id : '';
+        document.getElementById('srv-edit-name').value = srv ? srv.name : '';
+        document.getElementById('srv-edit-category').value = srv ? (srv.category || 'cortes') : 'cortes';
+        document.getElementById('srv-edit-duration').value = srv ? srv.duration : 30;
+        document.getElementById('srv-edit-price').value = srv ? srv.price : 15000;
+        document.getElementById('srv-edit-desc').value = srv ? (srv.desc || '') : '';
+        document.getElementById('srv-edit-popular').checked = srv ? !!srv.popular : false;
+        document.getElementById('btn-delete-service-modal').classList.toggle('hidden', !srv);
+        openModal('modal-service');
+      }
+
+      function openScheduleModal(dow) {
+        const d = state.schedules[ui.configSchedMode][dow];
+        document.getElementById('sch-edit-dow').value = String(dow);
+        document.getElementById('modal-schedule-title').textContent = `Horario · ${DAY_NAMES_FULL[dow]}`;
+        document.getElementById('modal-schedule-subtitle').textContent = ui.configSchedMode === 'clases' ? 'Modo Colegio' : 'Modo Vacaciones';
+        document.getElementById('sch-edit-enabled').checked = !!d.enabled;
+        document.getElementById('sch-edit-start').value = d.start;
+        document.getElementById('sch-edit-end').value = d.end;
+        document.getElementById('sch-edit-lunch-enabled').checked = !!d.lunchEnabled;
+        document.getElementById('sch-edit-lunch-start').value = d.lunchStart;
+        document.getElementById('sch-edit-lunch-end').value = d.lunchEnd;
+        syncSchedModalVis();
+        openModal('modal-schedule');
+      }
+
+      function syncSchedModalVis() {
+        document.getElementById('sch-times-wrap').classList.toggle('hidden', !document.getElementById('sch-edit-enabled').checked);
+        document.getElementById('sch-lunch-wrap').classList.toggle('hidden', !document.getElementById('sch-edit-lunch-enabled').checked);
+      }
+
+      /* ===========================================
+         EVENTS
+         =========================================== */
+      document.querySelectorAll('.top-tab-btn').forEach(b => b.addEventListener('click', () => switchView(b.dataset.view)));
+
+      document.getElementById('btn-toggle-phone').addEventListener('click', () => {
+        ui.phoneFrame = !ui.phoneFrame;
+        renderChrome();
+      });
+
+      document.getElementById('btn-open-lookup').addEventListener('click', () => {
+        document.getElementById('input-lookup-query').value = '';
+        renderLookup('');
+        openModal('modal-lookup');
+      });
+
+      document.querySelectorAll('[data-close-modal]').forEach(b => b.addEventListener('click', () => closeModal(b.dataset.closeModal)));
+      ['modal-lookup', 'modal-walkin', 'modal-block', 'modal-vip', 'modal-service', 'modal-schedule'].forEach(id => {
+        document.getElementById(id).addEventListener('click', e => { if (e.target.id === id) closeModal(id); });
+      });
+
+      // Lookup events
+      document.getElementById('lookup-form').addEventListener('submit', e => {
+        e.preventDefault();
+        renderLookup(document.getElementById('input-lookup-query').value);
+      });
+      document.getElementById('lookup-results').addEventListener('click', e => {
+        const btn = e.target.closest('[data-lookup-cancel]');
+        if (!btn) return;
+        const apt = state.appointments.find(a => a.id === btn.dataset.lookupCancel);
+        if (apt) {
+          apt.status = 'cancelada';
+          saveState(state);
+          renderLookup(document.getElementById('input-lookup-query').value);
+          renderAll();
+          showToast(`Cita ${apt.code} cancelada.`, 'warning');
+        }
+      });
+
+      // Client Stepper & back links
+      document.getElementById('client-stepper').addEventListener('click', e => {
+        const b = e.target.closest('[data-go-step]');
+        if (!b || b.disabled) return;
+        ui.clientStep = Number(b.dataset.goStep);
+        renderClientView();
+      });
+      document.getElementById('view-cliente').addEventListener('click', e => {
+        const backBtn = e.target.closest('#client-stage [data-go-step]');
+        if (backBtn) { ui.clientStep = Number(backBtn.dataset.goStep); renderClientView(); return; }
+        if (e.target.id === 'btn-step2-vip-toggle') {
+          ui.showStep2VipBox = !ui.showStep2VipBox;
+          renderClientView();
+        }
+        if (e.target.id === 'btn-step2-vip-clear') {
+          ui.recognizedClientId = null;
+          ui.showStep2VipBox = false;
+          renderClientView();
+        }
+      });
+
+      // Step 2 VIP ID validation
+      document.getElementById('btn-step2-vip-apply').addEventListener('click', () => {
+        const val = document.getElementById('input-step2-vip').value;
+        const cli = getClientByVipId(val);
+        if (!cli) {
+          showToast('ID VIP no encontrado. Prueba VIP-01.', 'warning');
+          return;
+        }
+        applyRecognizedVip(cli);
+        ui.showStep2VipBox = false;
+        renderClientView();
+        showToast(`¡Hola ${cli.name}! 10 días habilitados.`);
+      });
+
+      // Step 3 VIP ID validation & phone auto-detection
+      document.getElementById('btn-apply-vip').addEventListener('click', () => {
+        const val = document.getElementById('input-vip-id').value;
+        const cli = getClientByVipId(val);
+        if (!cli) {
+          showToast('ID VIP no encontrado. Prueba VIP-01 o VIP-02.', 'warning');
+          return;
+        }
+        applyRecognizedVip(cli);
+        renderClientView();
+        showToast(`¡Bienvenido ${cli.name} (${cli.vipId})!`);
+      });
+
+      document.getElementById('btn-clear-vip').addEventListener('click', () => {
+        ui.recognizedClientId = null;
+        document.getElementById('input-client-name').value = '';
+        document.getElementById('input-client-phone').value = '';
+        document.getElementById('input-vip-id').value = '';
+        ui.selectedChips = [];
+        renderClientView();
+      });
+
+      document.getElementById('input-client-phone').addEventListener('input', e => {
+        const phone = normalizePhone(e.target.value);
+        if (e.target.value !== phone) e.target.value = phone;
+        if (phone.length === 10) {
+          const cli = getClientByPhone(phone);
+          if (cli && cli.vip && !cli.blocked && ui.recognizedClientId !== cli.id) {
+            applyRecognizedVip(cli);
+            renderClientView();
+            showToast(`Reconocido como frecuente (${cli.vipId}).`);
+          }
+        }
+      });
+
+      // Client Step 1
+      document.getElementById('service-cat-filters').addEventListener('click', e => {
+        const b = e.target.closest('[data-srv-cat]');
+        if (!b) return;
+        ui.serviceCatFilter = b.dataset.srvCat;
+        renderClientView();
+      });
+      document.getElementById('client-services-menu').addEventListener('click', e => {
+        const b = e.target.closest('[data-pick-service]');
+        if (!b) return;
+        ui.clientServiceId = b.dataset.pickService;
+        renderClientView();
+      });
+
+      // Client Step 2
+      document.getElementById('client-days-strip').addEventListener('click', e => {
+        const b = e.target.closest('[data-pick-day]');
+        if (!b) return;
+        ui.clientDate = b.dataset.pickDay;
+        ui.clientTime = '';
+        renderClientView();
+      });
+      document.getElementById('client-slots-container').addEventListener('click', e => {
+        const b = e.target.closest('[data-pick-time]');
+        if (!b) return;
+        ui.clientTime = b.dataset.pickTime;
+        renderClientView();
+      });
+
+      // Client Step 3 style chips
+      document.getElementById('style-chips-wrap').addEventListener('click', e => {
+        const b = e.target.closest('[data-toggle-chip]');
+        if (!b) return;
+        const chip = b.dataset.toggleChip;
+        ui.selectedChips = ui.selectedChips.includes(chip)
+          ? ui.selectedChips.filter(c => c !== chip)
+          : [...ui.selectedChips, chip];
+        renderClientView();
+      });
+
+      // Sticky CTA
+      document.getElementById('btn-sticky-next').addEventListener('click', () => {
+        if (ui.clientStep === 1) {
+          if (!getActiveService()) return;
+          ui.clientStep = 2;
+          renderClientView();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else if (ui.clientStep === 2) {
+          if (!ui.clientTime) { showToast('Elige una hora libre para continuar.', 'warning'); return; }
+          ui.clientStep = 3;
+          renderClientView();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else if (ui.clientStep === 3) {
+          submitClientBooking();
+        }
+      });
+
+      document.getElementById('client-booking-form').addEventListener('submit', e => {
+        e.preventDefault();
+        submitClientBooking();
+      });
+
+      function submitClientBooking() {
+        const err = document.getElementById('booking-form-error');
+        const srv = getActiveService();
+        const name = document.getElementById('input-client-name').value.trim();
+        const phone = normalizePhone(document.getElementById('input-client-phone').value);
+        const extraNote = document.getElementById('input-client-note').value.trim();
+
+        if (!srv || !ui.clientTime) {
+          err.textContent = 'Revisa tu servicio y hora seleccionada.';
+          err.classList.remove('hidden'); return;
+        }
+        if (name.length < 2) {
+          err.textContent = 'Escribe tu nombre para apartar el turno.';
+          err.classList.remove('hidden');
+          document.getElementById('input-client-name').focus(); return;
+        }
+        if (phone.length !== 10) {
+          err.textContent = 'Ingresa un celular válido de 10 dígitos.';
+          err.classList.remove('hidden');
+          document.getElementById('input-client-phone').focus(); return;
+        }
+
+        // Anti-abuse check 1: Blocked phone
+        const existingCli = getClientByPhone(phone);
+        if (existingCli && existingCli.blocked) {
+          err.textContent = 'No es posible agendar en línea con este número. Comunícate directamente en el local de Barber J R.';
+          err.classList.remove('hidden');
+          return;
+        }
+
+        // Anti-abuse check 2: Max 1 active booking per phone
+        if (state.rules.maxOneActivePerPhone) {
+          const activeApt = getActiveBookingForPhone(phone);
+          if (activeApt) {
+            err.textContent = `Este celular ya tiene un turno activo (${activeApt.code} · ${formatDayLabel(activeApt.date, TODAY_STR)} ${formatTime12h(activeApt.time)}). Cancélalo primero en "Mis citas" si deseas cambiar de hora.`;
+            err.classList.remove('hidden');
+            return;
+          }
+        }
+
+        if (!getAvailableSlots(ui.clientDate, srv.duration).includes(ui.clientTime)) {
+          err.textContent = 'Esa hora acaba de ocuparse. Vuelve atrás y elige otra.';
+          err.classList.remove('hidden'); return;
+        }
+
+        err.classList.add('hidden');
+        const cliRecord = ensureClientRecord(name, phone);
+        if (cliRecord) cliRecord.name = name;
+        const isVip = !!(cliRecord && cliRecord.vip && !cliRecord.blocked);
+        const autoConfirm = isVip || !state.rules.requireApprovalForNew;
+
+        const noteParts = [...ui.selectedChips];
+        if (extraNote) noteParts.push(extraNote);
+
+        const code = `JR-${state.nextCode++}`;
+        const newApt = {
+          id: `apt-${Date.now()}`, code, date: ui.clientDate, time: ui.clientTime,
+          duration: srv.duration, price: srv.price, serviceId: srv.id, serviceName: srv.name,
+          clientName: name, phone, note: noteParts.join(' · '),
+          status: autoConfirm ? 'confirmada' : 'pendiente',
+          vipId: isVip ? cliRecord.vipId : '',
+          source: 'web', createdAt: new Date().toISOString()
+        };
+        state.appointments.push(newApt);
+        saveState(state);
+
+        ui.lastBookedId = newApt.id;
+        ui.highlightedAptId = newApt.id;
+        ui.agendaDate = newApt.date;
+        ui.clientTime = '';
+        ui.selectedChips = [];
+        ui.recognizedClientId = null;
+        ui.clientStep = 4;
+        document.getElementById('client-booking-form').reset();
+        renderAll();
+        showToast(isVip ? `Turno VIP ${code} confirmado al instante.` : `Turno ${code} registrado.`);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      // Ticket Buttons
+      document.getElementById('btn-ticket-go-barber').addEventListener('click', () => {
+        ui.barberTab = 'agenda';
+        switchView('barbero');
+      });
+      document.getElementById('btn-ticket-new').addEventListener('click', () => {
+        ui.lastBookedId = null;
+        ui.clientStep = 1;
+        renderClientView();
+      });
+      document.getElementById('btn-ticket-cancel').addEventListener('click', () => {
+        const apt = state.appointments.find(a => a.id === ui.lastBookedId);
+        if (apt) {
+          apt.status = 'cancelada';
+          saveState(state);
+          showToast(`Turno ${apt.code} cancelado. Cupo libre.`, 'warning');
+        }
+        ui.lastBookedId = null;
+        ui.clientStep = 1;
+        renderAll();
+      });
+
+      // Barber Mode Toggle
+      function setScheduleMode(mode) {
+        if (state.mode === mode) return;
+        state.mode = mode;
+        ui.configSchedMode = mode;
+        ui.clientTime = '';
+        saveState(state);
+        renderAll();
+        showToast(mode === 'clases' ? 'Modo colegio activado (tardes).' : 'Modo vacaciones activado (todo el día).');
+      }
+      document.getElementById('btn-mode-clases').addEventListener('click', () => setScheduleMode('clases'));
+      document.getElementById('btn-mode-vacaciones').addEventListener('click', () => setScheduleMode('vacaciones'));
+
+      document.querySelectorAll('.barber-tab-btn').forEach(b => b.addEventListener('click', () => {
+        ui.barberTab = b.dataset.btab;
+        renderBarberView();
+      }));
+
+      // Barber View Delegated Actions
+      document.getElementById('view-barbero').addEventListener('click', e => {
+        // Anti-abuse rule toggle
+        const ruleBtn = e.target.closest('[data-rule-toggle]');
+        if (ruleBtn) {
+          const k = ruleBtn.dataset.ruleToggle;
+          state.rules[k] = !state.rules[k];
+          saveState(state);
+          renderClientsTab();
+          showToast(state.rules[k] ? 'Regla activada.' : 'Regla desactivada.');
+          return;
+        }
+
+        // Clients directory filter
+        const cliFilter = e.target.closest('[data-cli-filter]');
+        if (cliFilter) {
+          ui.clientsFilter = cliFilter.dataset.cliFilter;
+          renderClientsTab();
+          return;
+        }
+
+        // Toggle VIP status
+        const vipBtn = e.target.closest('[data-cli-vip]');
+        if (vipBtn) {
+          const cli = state.clients.find(c => c.id === vipBtn.dataset.cliVip);
+          if (!cli) return;
+          if (cli.vip) {
+            cli.vip = false;
+            cli.vipId = '';
+            showToast(`${cli.name} ya no es VIP.`);
+          } else {
+            cli.vip = true;
+            cli.vipId = formatVipCode(state.nextVipNumber++);
+            showToast(`${cli.name} ahora es frecuente (${cli.vipId}).`);
+          }
+          saveState(state);
+          renderClientsTab();
+          return;
+        }
+
+        // Block / unblock client
+        const blkCliBtn = e.target.closest('[data-cli-block]');
+        if (blkCliBtn) {
+          const cli = state.clients.find(c => c.id === blkCliBtn.dataset.cliBlock);
+          if (!cli) return;
+          cli.blocked = !cli.blocked;
+          cli.blockReason = cli.blocked ? 'Bloqueado manualmente por J R' : '';
+          saveState(state);
+          renderClientsTab();
+          showToast(cli.blocked ? `${cli.phone} bloqueado.` : `${cli.phone} desbloqueado.`, cli.blocked ? 'warning' : 'success');
+          return;
+        }
+
+        // One-tap block phone directly from pending appointment
+        const aptBlkPhone = e.target.closest('[data-apt-block-phone]');
+        if (aptBlkPhone) {
+          const apt = state.appointments.find(a => a.id === aptBlkPhone.dataset.aptBlockPhone);
+          if (!apt || !apt.phone) return;
+          const cli = ensureClientRecord(apt.clientName, apt.phone);
+          cli.blocked = true;
+          cli.blockReason = `Bloqueado desde turno ${apt.code}`;
+          apt.status = 'cancelada';
+          saveState(state);
+          renderAll();
+          showToast(`Tel ${apt.phone} bloqueado y cupo liberado.`, 'warning');
+          return;
+        }
+
+        // Appointment status actions (with visits & no-show auto-blocking)
+        const actBtn = e.target.closest('[data-apt-act]');
+        if (actBtn) {
+          const apt = state.appointments.find(a => a.id === actBtn.dataset.aptId);
+          if (!apt) return;
+          const prevStatus = apt.status;
+          const nextStatus = actBtn.dataset.aptAct;
+          apt.status = nextStatus;
+          if (ui.highlightedAptId === apt.id) ui.highlightedAptId = null;
+
+          let extraToast = '';
+          if (apt.phone) {
+            const cli = ensureClientRecord(apt.clientName, apt.phone);
+            if (nextStatus === 'atendida' && prevStatus !== 'atendida') {
+              cli.visits += 1;
+            }
+            if (nextStatus === 'no_llego' && prevStatus !== 'no_llego') {
+              cli.noShows += 1;
+              if (state.rules.autoBlockAfterNoShows && cli.noShows >= (state.rules.noShowLimit || 2) && !cli.blocked) {
+                cli.blocked = true;
+                cli.blockReason = `${cli.noShows} faltas sin aviso (auto-bloqueo)`;
+                extraToast = ` · ${cli.phone} bloqueado automáticamente`;
+              }
+            }
+          }
+
+          saveState(state);
+          renderAll();
+          const msg = { confirmada: 'Cita confirmada.', atendida: 'Marcada como atendida.', no_llego: 'Marcada como no llegó.', cancelada: 'Cita cancelada.', pendiente: 'Cita restaurada.' };
+          showToast((msg[nextStatus] || 'Actualizada.') + extraToast, nextStatus === 'cancelada' || nextStatus === 'no_llego' ? 'warning' : 'success');
+          return;
+        }
+
+        const delBlk = e.target.closest('[data-del-block]');
+        if (delBlk) {
+          state.blocks = state.blocks.filter(b => b.id !== delBlk.dataset.delBlock);
+          saveState(state); renderAll(); showToast('Horario liberado.'); return;
+        }
+        const qw = e.target.closest('[data-quick-walkin]');
+        if (qw) { openWalkinModal(ui.agendaDate, qw.dataset.quickWalkin); return; }
+        const qb = e.target.closest('[data-quick-block]');
+        if (qb) { openBlockModal(ui.agendaDate, qb.dataset.quickBlock); return; }
+        const dayBtn = e.target.closest('[data-agenda-day]');
+        if (dayBtn) { ui.agendaDate = dayBtn.dataset.agendaDay; renderAgendaTimeline(); return; }
+        const togSrv = e.target.closest('[data-toggle-srv]');
+        if (togSrv) {
+          const srv = state.services.find(s => s.id === togSrv.dataset.toggleSrv);
+          if (srv) { srv.active = !srv.active; saveState(state); renderAll(); showToast(srv.active ? 'Servicio activado.' : 'Servicio oculto.'); }
+          return;
+        }
+        const edSrv = e.target.closest('[data-edit-srv]');
+        if (edSrv) { openServiceModal(edSrv.dataset.editSrv); return; }
+        const edSch = e.target.closest('[data-edit-sched]');
+        if (edSch) { openScheduleModal(Number(edSch.dataset.editSched)); return; }
+      });
+
+      document.getElementById('btn-agenda-walkin').addEventListener('click', () => openWalkinModal());
+      document.getElementById('btn-agenda-block').addEventListener('click', () => openBlockModal());
+      document.getElementById('btn-cfg-new-block').addEventListener('click', () => openBlockModal());
+      document.getElementById('btn-new-service').addEventListener('click', () => openServiceModal(null));
+      document.getElementById('btn-toggle-free-slots').addEventListener('click', () => {
+        ui.showFreeSlots = !ui.showFreeSlots; renderAgendaTimeline();
+      });
+
+      // Add VIP Client Modal
+      document.getElementById('btn-new-vip').addEventListener('click', () => {
+        document.getElementById('vip-form').reset();
+        document.getElementById('vip-form-error').classList.add('hidden');
+        openModal('modal-vip');
+      });
+      document.getElementById('vip-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const err = document.getElementById('vip-form-error');
+        const name = document.getElementById('vip-new-name').value.trim();
+        const phone = normalizePhone(document.getElementById('vip-new-phone').value);
+        const fav = document.getElementById('vip-new-style').value;
+        if (name.length < 2 || phone.length !== 10) {
+          err.textContent = 'Ingresa nombre y celular válido de 10 dígitos.';
+          err.classList.remove('hidden'); return;
+        }
+        const cli = ensureClientRecord(name, phone);
+        cli.name = name;
+        cli.blocked = false;
+        cli.blockReason = '';
+        if (fav) cli.favoriteStyle = fav;
+        if (!cli.vip) {
+          cli.vip = true;
+          cli.vipId = formatVipCode(state.nextVipNumber++);
+        }
+        saveState(state);
+        closeModal('modal-vip');
+        renderClientsTab();
+        showToast(`${cli.name} guardado con ID ${cli.vipId}.`);
+      });
+
+      // Walk-in submit
+      document.getElementById('walkin-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const err = document.getElementById('walkin-error');
+        const name = document.getElementById('walkin-name').value.trim();
+        const srv = state.services.find(s => s.id === document.getElementById('walkin-service').value);
+        const date = document.getElementById('walkin-date').value;
+        const time = document.getElementById('walkin-time').value;
+        if (!srv || !name || !date || !time) { err.textContent = 'Completa los campos.'; err.classList.remove('hidden'); return; }
+        if (hasAppointmentConflict(date, toMinutes(time), toMinutes(time) + srv.duration)) {
+          err.textContent = 'Ya hay una cita activa en ese horario.'; err.classList.remove('hidden'); return;
+        }
+        const code = `JR-${state.nextCode++}`;
+        const apt = {
+          id: `apt-${Date.now()}`, code, date, time, duration: srv.duration, price: srv.price,
+          serviceId: srv.id, serviceName: srv.name, clientName: name, phone: '',
+          note: 'En silla', status: 'confirmada', vipId: '', source: 'walkin', createdAt: new Date().toISOString()
+        };
+        state.appointments.push(apt);
+        saveState(state);
+        ui.agendaDate = date;
+        ui.highlightedAptId = apt.id;
+        closeModal('modal-walkin');
+        renderAll();
+        showToast(`${name} agregado (${code}).`);
+      });
+
+      // Block modal events
+      document.getElementById('block-fullday').addEventListener('change', syncBlockRangeVis);
+      document.getElementById('preset-block-exam').addEventListener('click', () => {
+        document.getElementById('block-fullday').checked = false;
+        document.getElementById('block-start').value = '15:00';
+        document.getElementById('block-end').value = '17:00';
+        document.getElementById('block-reason').value = 'Examen / estudio grado 11';
+        syncBlockRangeVis();
+      });
+      document.getElementById('preset-block-afternoon').addEventListener('click', () => {
+        const s = getDaySchedule(document.getElementById('block-date').value || TODAY_STR);
+        document.getElementById('block-fullday').checked = false;
+        document.getElementById('block-start').value = '14:00';
+        document.getElementById('block-end').value = s && s.enabled ? s.end : '19:30';
+        document.getElementById('block-reason').value = 'Tarde cerrada';
+        syncBlockRangeVis();
+      });
+      document.getElementById('preset-block-fullday').addEventListener('click', () => {
+        document.getElementById('block-fullday').checked = true;
+        document.getElementById('block-reason').value = 'Local cerrado todo el día';
+        syncBlockRangeVis();
+      });
+      document.getElementById('block-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const err = document.getElementById('block-error');
+        const date = document.getElementById('block-date').value;
+        const fullDay = document.getElementById('block-fullday').checked;
+        const start = document.getElementById('block-start').value;
+        const end = document.getElementById('block-end').value;
+        const reason = document.getElementById('block-reason').value.trim();
+        if (!date || !reason) { err.textContent = 'Indica fecha y motivo.'; err.classList.remove('hidden'); return; }
+        if (!fullDay && (!start || !end || toMinutes(start) >= toMinutes(end))) { err.textContent = 'Rango horario inválido.'; err.classList.remove('hidden'); return; }
+        state.blocks.push({ id: `blk-${Date.now()}`, date, fullDay, start: fullDay ? '00:00' : start, end: fullDay ? '23:59' : end, reason });
+        saveState(state); ui.agendaDate = date; closeModal('modal-block'); renderAll(); showToast('Horario bloqueado.');
+      });
+
+      // Service modal submit / delete
+      document.getElementById('service-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const id = document.getElementById('srv-edit-id').value;
+        const payload = {
+          name: document.getElementById('srv-edit-name').value.trim(),
+          category: document.getElementById('srv-edit-category').value,
+          duration: Math.max(10, Number(document.getElementById('srv-edit-duration').value) || 30),
+          price: Math.max(1000, Number(document.getElementById('srv-edit-price').value) || 15000),
+          desc: document.getElementById('srv-edit-desc').value.trim(),
+          popular: document.getElementById('srv-edit-popular').checked
+        };
+        if (!payload.name) return;
+        if (id) {
+          const srv = state.services.find(s => s.id === id);
+          if (srv) Object.assign(srv, payload);
+          showToast('Servicio actualizado.');
+        } else {
+          state.services.push({ id: `srv-${Date.now()}`, active: true, ...payload });
+          showToast('Servicio agregado.');
+        }
+        saveState(state); closeModal('modal-service'); renderAll();
+      });
+      document.getElementById('btn-delete-service-modal').addEventListener('click', () => {
+        const id = document.getElementById('srv-edit-id').value;
+        if (state.services.length <= 1) { showToast('Deja al menos un servicio.', 'warning'); return; }
+        state.services = state.services.filter(s => s.id !== id);
+        saveState(state); closeModal('modal-service'); renderAll(); showToast('Servicio eliminado.', 'warning');
+      });
+
+      // Schedule config mode & modal
+      document.getElementById('cfg-sched-clases').addEventListener('click', () => { ui.configSchedMode = 'clases'; renderConfigTab(); });
+      document.getElementById('cfg-sched-vacaciones').addEventListener('click', () => { ui.configSchedMode = 'vacaciones'; renderConfigTab(); });
+      document.getElementById('sch-edit-enabled').addEventListener('change', syncSchedModalVis);
+      document.getElementById('sch-edit-lunch-enabled').addEventListener('change', syncSchedModalVis);
+
+      function collectSchedFromModal() {
+        return {
+          enabled: document.getElementById('sch-edit-enabled').checked,
+          start: document.getElementById('sch-edit-start').value,
+          end: document.getElementById('sch-edit-end').value,
+          lunchEnabled: document.getElementById('sch-edit-lunch-enabled').checked,
+          lunchStart: document.getElementById('sch-edit-lunch-start').value,
+          lunchEnd: document.getElementById('sch-edit-lunch-end').value
+        };
+      }
+      document.getElementById('schedule-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const dow = Number(document.getElementById('sch-edit-dow').value);
+        state.schedules[ui.configSchedMode][dow] = collectSchedFromModal();
+        saveState(state); closeModal('modal-schedule'); renderAll(); showToast('Horario actualizado.');
+      });
+      document.getElementById('btn-apply-weekdays').addEventListener('click', () => {
+        const vals = collectSchedFromModal();
+        [1, 2, 3, 4, 5].forEach(dow => { state.schedules[ui.configSchedMode][dow] = { ...vals }; });
+        saveState(state); closeModal('modal-schedule'); renderAll(); showToast('Horario aplicado de lunes a viernes.');
+      });
+
+      // Notes tab
+      document.getElementById('notes-checklist').addEventListener('change', e => {
+        const id = e.target.dataset.chkId;
+        const item = state.checklist.find(c => c.id === id);
+        if (item) { item.done = e.target.checked; saveState(state); renderNotesTab(); }
+      });
+      document.getElementById('review-notes').addEventListener('input', e => {
+        state.reviewNotes = e.target.value; saveState(state);
+      });
+      document.getElementById('btn-reset-demo').addEventListener('click', () => {
+        state = buildInitialState(); saveState(state);
+        ui.clientStep = 1; ui.lastBookedId = null; ui.highlightedAptId = null; ui.clientTime = '';
+        ui.clientDate = TODAY_STR; ui.agendaDate = TODAY_STR; ui.clientServiceId = state.services[0].id;
+        ui.selectedChips = []; ui.recognizedClientId = null; ui.configSchedMode = state.mode;
+        ui.showStep2VipBox = false;
+        renderAll(); showToast('Datos reiniciados.');
+      });
+      document.getElementById('btn-copy-summary').addEventListener('click', () => {
+        const logoObj = LOGO_OPTIONS.find(o => o.id === state.selectedLogo) || LOGO_OPTIONS[0];
+        const txt = [
+          'RESUMEN BARBER J R (@barber_jr091, Santana, Boyacá)',
+          `Modo activo: ${state.mode === 'clases' ? 'Colegio (Tardes)' : 'Vacaciones (Todo el día)'}`,
+          `Logo favorito: ${logoObj.name} (${getPalette(state.exportPalette).name})`,
+          `Reglas anti-maldad: 1 turno/cel=${state.rules.maxOneActivePerPhone ? 'Sí' : 'No'}, Aprobar nuevos=${state.rules.requireApprovalForNew ? 'Sí' : 'No'}, Auto-bloqueo 2 faltas=${state.rules.autoBlockAfterNoShows ? 'Sí' : 'No'}`,
+          'Servicios:',
+          ...state.services.map(s => `- ${s.name}: ${s.duration} min · ${formatCOP(s.price)}`),
+          'Checklist:',
+          ...state.checklist.map(c => `[${c.done ? 'x' : ' '}] ${c.label}`),
+          `Notas: ${state.reviewNotes.trim() || '(ninguna)'}`
+        ].join('\n');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(() => showToast('Resumen copiado.'), () => showToast('No se pudo copiar.', 'warning'));
+        } else {
+          showToast('Selecciona y copia tus notas.', 'warning');
+        }
+      });
+
+      // Brand / QR events
+      document.getElementById('logo-options-grid').addEventListener('click', e => {
+        const b = e.target.closest('[data-select-logo]');
+        if (!b) return;
+        state.selectedLogo = b.dataset.selectLogo;
+        saveState(state); renderAll(); showToast('Logo aplicado en toda la app.');
+      });
+      document.getElementById('palette-options').addEventListener('click', e => {
+        const b = e.target.closest('[data-select-palette]');
+        if (!b) return;
+        state.exportPalette = b.dataset.selectPalette;
+        saveState(state); renderAll();
+      });
+      document.getElementById('btn-download-png').addEventListener('click', exportLogoPNG);
+      document.getElementById('btn-download-svg').addEventListener('click', exportLogoSVG);
+      document.getElementById('btn-print-poster').addEventListener('click', () => window.print());
+
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+          ['modal-lookup', 'modal-walkin', 'modal-block', 'modal-vip', 'modal-service', 'modal-schedule'].forEach(closeModal);
+        }
+      });
+
+      /* Public standalone theme switcher */
+      const THEME_KEY = 'barber_jr_theme';
+      function applyTheme(t) {
+        const mode = t === 'light' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', mode);
+        const meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', mode === 'light' ? '#f5f2eb' : '#0e1014');
+        const iconEl = document.getElementById('icon-theme-toggle');
+        const labelEl = document.getElementById('label-theme-toggle');
+        if (iconEl) {
+          iconEl.innerHTML = mode === 'light'
+            ? '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>'
+            : '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
+        }
+        if (labelEl) labelEl.textContent = mode === 'light' ? 'Oscuro' : 'Claro';
+        try { localStorage.setItem(THEME_KEY, mode); } catch (_) {}
+      }
+      let initialTheme = 'dark';
+      try { const savedT = localStorage.getItem(THEME_KEY); if (savedT === 'light' || savedT === 'dark') initialTheme = savedT; } catch (_) {}
+      applyTheme(initialTheme);
+      const themeBtn = document.getElementById('btn-toggle-theme');
+      if (themeBtn) {
+        themeBtn.addEventListener('click', () => {
+          const curr = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+          applyTheme(curr === 'light' ? 'dark' : 'light');
+        });
+      }
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
